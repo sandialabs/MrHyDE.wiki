@@ -3,7 +3,7 @@ MrHyDE is built upon Trilinos, which does require a few third-party libraries.  
 # Downloading MrHyDE
 MrHyDE is an open source software framework currently stored in a repository on Sandia’s external github site.
 The repository can be cloned using:
-git clone git@github.com:sandialabs/MrHyDE.git
+``git clone git@github.com:sandialabs/MrHyDE.git''
 
 # Downloading Trilinos
 Trilinos is an open source collection of packages stored on GitHub. The repository can be cloned using:
