@@ -13,9 +13,11 @@ For similar reasons, the mass matrices often also have the same redundancies.  T
 > use mass database: true
 
 in the `Solver` block.  This mass matrix compression should only be used if the following settings are also enabled:
-> matrix free: true ***
-> fully explicit: true ***
-> use custom PCG: true ***
+> matrix free: true 
+
+> fully explicit: true 
+
+> use custom PCG: true 
 
 The fully explicit mode is described in more detail elsewhere, but it is designed to be ultra-low memory and optimized performance for explicit time integration methods.  Storing the full mass matrix gives up the ability to compress data since redundancies in the matrix entries are not exploited by Trilinos linear algebra.  Finally, the custom preconditioned conjugate gradient (PCG) can utilize this compressed mass format when computing the action of the mass matrix on a vector.
 
