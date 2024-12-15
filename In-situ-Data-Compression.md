@@ -4,8 +4,9 @@ MrHyDE has a very simple capability to detect and exploit structure in the form 
 
 Of course, not every mesh has this redundancy.  Recent work has sought to enhance this redundancy through a novel r-adaptive mesh refinement procedure, but this is not incorporated into MrHyDE.  We suggest that one should only use this in situ data compression when this structure is  known to be present.  
 
-To enable this database compression for the basis functions at the quadrature points, set the following flag in the `Solver` block in the input file:
-    use basis database: true
+To enable this database compression for the basis functions at the quadrature points, set the following flag in the `Solver` block in the input file:  
+
+> use basis database: true
 
 The default is false.
 
