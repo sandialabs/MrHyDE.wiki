@@ -17,3 +17,11 @@ The repository can be cloned using:
 
 `git clone git@github.com:sandialabs/MrHyDE.git`
 
+# Building Trilinos
+Creating an appropriate build of Trilinos is likely to be the biggest challenge for new users.
+On a personal machine, Trilinos will need to be built from source. While Trilinos/MrHyDE can be configured and optimized for a hybrid CPU/GPU environment, we strongly recommend starting with a standard build on either Mac or Linux machine first. At this time, building on Microsoft Windows is not supported.
+
+Several examples of configure scripts are located under
+`MrHyDE/scripts/configure-trilinos`
+The most recent Mac build using the Apple M3 Max processor used 
+`configure-trilinos-mac-M3-serial`
