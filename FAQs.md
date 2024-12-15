@@ -1,1 +1,6 @@
-Add later
+1. Why does MrHyDE take almost as long as Trilinos to compile?
+> This is due to the explicit template instantiation associated with the autotune feature.  MrHyDE used static FAD types to compute derivatives, which require a fixed number of derivatives at _compile time_.  Thus, older versions of MrHyDE required the user to have different build for different problems if they wanted optimized performance.  The autotuning defines a set of predefined AD types and sleect the one that is most efficient for the problem being solved, including the case where the AD type is set to the ScalarT (double).
+2. Do you have a set of examples that I can start from?
+> Yes, the regression tests are all examples running MrHyDE for various applications.  They are typically stripped down to solve small problems with few time steps or optimization steps so they run quickly, but any of them can be scaled up to billions of DOFs and thousands of processors.
+3. I see that some of the regression tests define source terms or coefficients as strings.  How does this work?
+> MrHyDE has a custom interpreter that takes strings and break them down into Directed Acyclic Graphs (DAGs) where the end points of the graphs are things MrHyDE knows about and the edges corresponding to basis mathematical operations, such as plus or cosine.
