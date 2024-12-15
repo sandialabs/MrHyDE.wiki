@@ -6,12 +6,18 @@ Of course, not every mesh has this redundancy.  Recent work has sought to enhanc
 
 To enable this database compression for the basis functions at the quadrature points, set the following flag in the `Solver` block in the input file:
 > use basis database: true
+
 The default is false.
 
 For similar reasons, the mass matrices often also have the same redundancies.  To enable this compression, set 
-`use mass database: true`
+> use mass database: true
+
 in the `Solver` block.  This mass matrix compression should only be used if the following settings are also enabled:
-`matrix free: true`
-`fully explicit: true`
-`use custom PCG: true`
+> matrix free: true ***
+> fully explicit: true ***
+> use custom PCG: true ***
+
 The fully explicit mode is described in more detail elsewhere, but it is designed to be ultra-low memory and optimized performance for explicit time integration methods.  Storing the full mass matrix gives up the ability to compress data since redundancies in the matrix entries are not exploited by Trilinos linear algebra.  Finally, the custom preconditioned conjugate gradient (PCG) can utilize this compressed mass format when computing the action of the mass matrix on a vector.
+
+Finally, it is possible to compress the quadrature points and weights themselves when the mesh is uniform and they are based on tensor products.  In this case, only the 1-dimensional data needs to be stored.  To enable this, set
+> use ip database: true
