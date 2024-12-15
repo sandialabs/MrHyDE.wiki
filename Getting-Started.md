@@ -25,3 +25,11 @@ Several examples of configure scripts are located under
 `MrHyDE/scripts/configure-trilinos`
 The most recent Mac build using the Apple M3 Max processor used 
 `configure-trilinos-mac-M3-serial`
+Note that the paths will probably need to be changed for your system.
+
+To build Trilinos, take the following steps:
+1. Create a `build` directory someplace on your machine.  The configure scripts probably assume that this will be under `<YOUR PATH>/Trilinos/build` but you could place this anywhere as long as the paths are correct in the configure script.
+2. Go into the build directory.
+3. Configure Trilinos (assuming your script is called configure): `./configure`.  This should generate quite a bit of Trilinos settings and tests for compilers and TPLs.  This creates the CMake information required for a build.  If the script fails, then you will need to fix the errors before Trilinos can build.  
+4. If Trilinos has been configured properly, then build using ninja: `ninja'
+5. Once this completes, install using: `ninja install'.  This will install into the directory given in the configure script.  You will need to know this location for your MrHyDE build.
