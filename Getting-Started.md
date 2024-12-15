@@ -31,5 +31,26 @@ To build Trilinos, take the following steps:
 1. Create a `build` directory someplace on your machine.  The configure scripts probably assume that this will be under `<YOUR PATH>/Trilinos/build` but you could place this anywhere as long as the paths are correct in the configure script.
 2. Go into the build directory.
 3. Configure Trilinos (assuming your script is called configure): `./configure`.  This should generate quite a bit of Trilinos settings and tests for compilers and TPLs.  This creates the CMake information required for a build.  If the script fails, then you will need to fix the errors before Trilinos can build.  
-4. If Trilinos has been configured properly, then build using ninja: `ninja'
-5. Once this completes, install using: `ninja install'.  This will install into the directory given in the configure script.  You will need to know this location for your MrHyDE build.
+4. If Trilinos has been configured properly, then build using ninja: `ninja`
+5. Once this completes, install using: `ninja install`.  This will install into the directory given in the configure script.  You will need to know this location for your MrHyDE build.
+
+# Building MrHyDE
+Building MrHyDE follows a very similar process, and if your Trilinos build was successful, then it is highly likely that your MrHyDE will also build successfully.  Several examples of configure scripts are located under
+`MrHyDE/scripts/configure-mrhyde`
+The most recent Mac build using the Apple M3 Max processor used 
+`configure-mrhyde-mac-M3-serial`
+Note that the paths will probably need to be changed for your system, and your Trilinos install path needs to be wherever you installed Trilinos.
+
+To build MrHyDE, take the following steps:
+1. Create a `build` directory someplace on your machine.  The configure scripts probably assume that this will be under `<YOUR PATH>/MrHyDE/build` but you could place this anywhere as long as the paths are correct in the configure script.
+2. Go into the build directory.
+3. Configure MrHyDE (assuming your script is called configure): `./configure`.  MrHyDE uses a few CMake flags, but this should be much faster than the Trilinos configure process.
+4. If MrHyDE has been configured properly, then build using ninja: `ninja`
+5. (Optional) You can install the MrHyDE executable on your machine, but this is usually not necessary.  I typically create a soft link to the executable from wherever I am running from.
+
+# Testing MrHyDE
+After MrHyDE builds, it is a good idea to run the regression tests to make sure everything works properly on your machine.  Take the following steps:
+1. Go into `MrHyDE/regression`
+2. Create a soft link to the MrHyDE executable: `ln -s ../build/src/mrhyde`
+3. Use `python3` (not v2) to run the regression tests: `python3 runtests.py`
+This should generate a series of tests, over 100, that cover most of the capabilities in the code to some extent.  All should pass.  If you see any that fail, inspect why by comparing `mrhyde.log` with `mrhyde.gold` in the directory for the test that failed.  Sometimes a test will fail due to precision errors, which is not a concern, but sometimes a larger issue may need to be addressed.
