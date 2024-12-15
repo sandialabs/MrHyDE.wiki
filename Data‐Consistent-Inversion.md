@@ -1,1 +1,4 @@
-Add details later
+Data-consistent inversion (DCI) is a measure-theoretic inversion technique which seeks to solve specific class of stochastic inverse problems.  Namely, given an observed (or target) probability measure/density on quantities of interest and a computational model, DCI seeks a probability measure/density on model inputs such that the corresponding push-forward measure/density matches the observed/target.  In other words, it seeks a pullback probability measure.  
+
+Of course, as with many inverse problems, the solution is not guaranteed to exist or to be unique. 
+Both existence and uniqueness can be obtained if one regularizes the problem by incorporating prior knowledge or an _initial_ guess about the model inputs. Existence of a solution can be guaranteed through what we call the _predictability assumption_ which guarantees that the 
