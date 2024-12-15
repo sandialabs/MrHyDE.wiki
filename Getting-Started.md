@@ -4,13 +4,16 @@ As of December 2024, Trilinos and MrHyDE are able to build on a Mac laptop using
 
 MrHyDE can be built using gcc, Intel, or Clang compilers.  On a mac, we recommend Clang, but on the HPC systems there is little difference between the three.  Some specialized algorithms in Trilinos may perform better using the Intel compilers, but MrHyDE does not often use these algorithms.
 
+While MrHyDE uses Trilinos extensively, it treats Trilinos like another third-party library and does not use the tribits tools to build along-side Trilinos.  This is by design and allows use to utilize other third-party packages if we need to.
+
+# Downloading Trilinos
+Trilinos is an open source collection of packages stored on GitHub. The repository can be cloned using:
+
+`git clone https://github.com/trilinos/Trilinos.git`
+
 # Downloading MrHyDE
 MrHyDE is an open source software framework currently stored in a repository on Sandia’s external github site.
 The repository can be cloned using:
 
 `git clone git@github.com:sandialabs/MrHyDE.git`
 
-# Downloading Trilinos
-Trilinos is an open source collection of packages stored on GitHub. The repository can be cloned using:
-
-`git clone https://github.com/trilinos/Trilinos.git`
