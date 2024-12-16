@@ -8,3 +8,7 @@
 > MrHyDE does use a forward sensitivity propagation in the multiscale formulation where the derivative of the macro-micro-macro map is required, but forward sensitivity as an outer-loop capability is work in progress.
 5. If I add a new physics module, can I couple it with existing modules and will I need to define a new adjoint?
 > Yes and no.  The coupling between physics modules is automatically enabled.  Just request the desired variable from the workset (see examples).  The adjoint is also automatically enabled for you.  Current work is underway to enable adjoints for operator split formulations, but the adjoint for fully implicit is already in place.  MrHyDE uses discrete adjoints, so there is no need to define adjoint residuals or Jacobians.
+6. Where can I find a list of all of the keywords for the input file?
+> Most of the regression tests have a flag in the main block (not in a subblock) called `verbosity'.  Setting the verbosity to 10 or higher will print out all of the settings that are available for the problem you running.  Some problems have more settings available than others.
+7. Is there a way to set everything up, but not go into the time stepping and solver phase?  This would be useful to make sure all the settings are configured properly.
+> Yes.  Under the `Analysis` block, set `analysis type: dry run`.
