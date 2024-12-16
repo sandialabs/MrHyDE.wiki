@@ -27,3 +27,9 @@ Increase this number as high as you need.  Then, recompile MrHyDE.
 > This is to enable performance and execution portability.  On a CPU in serial mode (no on-node parallelism), there is no difference between this and a standard C++ for loop.  However, these loops have different, and highly tuned, behavior on other architectures.  If you only intend to run on CPU nodes in serial mode, then you can use standard C++ for loops.  
 14. What are the requirements for pushing code changes to MrHyDE?
 > We are fairly relaxed about this.  You will need to added to the repository with the proper permissions (email tmwilde@sandia,gov) and make sure all of the regression tests pass before you push.
+15. Is it possible to embed ML/SciML algorithms within MrHyDE that are written in Python?
+> Yes, in fact it already uses neural network classifiers to predict the optimal subgrid model for dynamic adaptive subgrid modeling.
+16. Can MrHyDE incorporate moving meshes, e.g., ALE methods?
+> Yes, but this capability has been deprecated due to lack of use.  It would be easy to revive though.
+17. What is the difference between an interface and a manager?
+> An interface is code that talks to specific Trilinos libraries and typically is the only place in MrHyDE where it uses these libraries.  For example, the discretization interface is the only place in MrHyDE that utilizes Intrepid2 functionality.  A manager implements capabilities local to MrHyDE.  For example, the assembly manager handles all of the functionality associated with constructing residuals and Jacobians for MrHyDE.
