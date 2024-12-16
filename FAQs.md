@@ -23,3 +23,7 @@
 12. My problem crashed and MrHyDE indicated that I have not allocated enough derivatives.  What does this mean and how do I fix it?  
 > MrHyDE uses static FAD types, which have a fixed number of derivatives that is set at compile time.  The default max is 64.  To increase this amount, go into the MrHyDE configure script and modify (or add) the following line: `-D MrHyDE_MAX_DERIVS=64 \`.
 Increase this number as high as you need.  Then, recompile MrHyDE.
+13. Why does MrHyDE use so many Kokkos parallel for loops?
+> This is to enable performance and execution portability.  On a CPU in serial mode (no on-node parallelism), there is no difference between this and a standard C++ for loop.  However, these loops have different, and highly tuned, behavior on other architectures.  If you only intend to run on CPU nodes in serial mode, then you can use standard C++ for loops.  
+14. What are the requirements for pushing code changes to MrHyDE?
+> We are fairly relaxed about this.  You will need to added to the repository with the proper permissions (email tmwilde@sandia,gov) and make sure all of the regression tests pass before you push.
