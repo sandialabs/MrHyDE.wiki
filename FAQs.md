@@ -33,3 +33,5 @@ Increase this number as high as you need.  Then, recompile MrHyDE.
 > Yes, but this capability has been deprecated due to lack of use.  It would be easy to revive though.
 17. What is the difference between an interface and a manager?
 > An interface is code that talks to specific Trilinos libraries and typically is the only place in MrHyDE where it uses these libraries.  For example, the discretization interface is the only place in MrHyDE that utilizes Intrepid2 functionality.  A manager implements capabilities local to MrHyDE.  For example, the assembly manager handles all of the functionality associated with constructing residuals and Jacobians for MrHyDE.
+18. How do I add new physics modules?
+> 
