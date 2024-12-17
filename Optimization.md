@@ -10,3 +10,5 @@ integrators. This is work in progress.
 MrHyDE support several different types of objective functions for optimization and inversion. The general form of the objective function is given by:
 
 <img width="465" alt="Screenshot 2024-12-16 at 5 01 26 PM" src="https://github.com/user-attachments/assets/4492a17f-85f7-449c-bc30-c0d93469a606" />
+
+where 𝑢 denotes the state variable, 𝜆 denotes the parameters (discretized or active), 𝑓𝑖 (𝑢, 𝜆) is a misfit function, 𝜔𝑖 is the weight on this misfit function, 𝑅𝑖, 𝑗 (𝜆) is a regularization term, and 𝜂𝑖, 𝑗 is the weight on this regularization term. Multiple misfit functions are allowed, but currently these can only the weighted average, given by (8.1), can be optimized.
