@@ -13,4 +13,4 @@ MrHyDE support several different types of objective functions for optimization a
 
 $ x=4 $
 
-where _u_ denotes the state variable, $\lambda$ denotes the parameters (discretized or active), 𝑓𝑖 (𝑢, 𝜆) is a misfit function, 𝜔𝑖 is the weight on this misfit function, 𝑅𝑖, 𝑗 (𝜆) is a regularization term, and 𝜂𝑖, 𝑗 is the weight on this regularization term. Multiple misfit functions are allowed, but currently these can only the weighted average, given by (8.1), can be optimized.
+where _u_ denotes the state variable, $\lambda$ denotes the parameters (discretized or active), $f_i(u,\lambda)$ is a misfit function, 𝜔𝑖 is the weight on this misfit function, 𝑅𝑖, 𝑗 (𝜆) is a regularization term, and 𝜂𝑖, 𝑗 is the weight on this regularization term. Multiple misfit functions are allowed, but currently these can only the weighted average, given by (8.1), can be optimized.
