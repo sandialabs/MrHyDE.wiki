@@ -8,4 +8,5 @@ A full derivation of the adjoint-based gradient is beyond the intended scope of 
 integrators. This is work in progress.
 
 MrHyDE support several different types of objective functions for optimization and inversion. The general form of the objective function is given by:
+
 <img width="465" alt="Screenshot 2024-12-16 at 5 01 26 PM" src="https://github.com/user-attachments/assets/4492a17f-85f7-449c-bc30-c0d93469a606" />
