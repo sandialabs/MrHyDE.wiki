@@ -37,3 +37,6 @@ Increase this number as high as you need.  Then, recompile MrHyDE.
 > This is meant to be fairly straightforward.  Copy one of the existing physics modules into new files (both .hpp and .cpp).  Modify these as needed to use the variables you need and the appropriate residuals.  Then, open `MrHyDE/src/physics/physicsImporter.cpp` and add your header file at the top and a "push_back" for your physics modules that appends it to the list of enabled modules.  Nothing else should be required in MrHyDE.
 19. How do I add a new time integrator?
 > If your time integration method can be represented as a Butcher tableau, then you can do this from the input file. See `MrHyDE/regression/ODE/custom` for an example.  Otherwise, this might be more complicated.
+20. My problem is running slowly.  How can I speed it up?
+> The first question I would ask is: what part of the code is running slowly?  MrHyDE has solid timer coverage, but this output is turned off by default.  You can enable it by adding `print timers: true` on the same level as `verbosity` and `debug level` in the input file.  Increasing the verbosity to at least 10 will also print the timers.  Keep in mind that some timers are subsets of other timers.
+21. 
