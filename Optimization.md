@@ -24,11 +24,15 @@ where $r(u,\lambda,x)$ is the response function, $\overline{q}$ is a given targe
 
 
 ## Integrated Control
+<img width="671" alt="Screenshot 2024-12-24 at 10 01 30 AM" src="https://github.com/user-attachments/assets/e53998e6-416b-4e29-8911-1151b2195fc7" />
 
 ## Discrete Control
+<img width="677" alt="Screenshot 2024-12-24 at 10 01 44 AM" src="https://github.com/user-attachments/assets/08941be1-dbc3-411e-9a7a-50b0f0f33076" />
 
 ## Sensors
+<img width="672" alt="Screenshot 2024-12-24 at 10 01 54 AM" src="https://github.com/user-attachments/assets/5fe12d7d-8461-4078-a724-ab3ce9233738" />
 
 # Examples of Regularization Functions
+<img width="718" alt="Screenshot 2024-12-24 at 10 02 06 AM" src="https://github.com/user-attachments/assets/68cd9484-66a0-4ef8-aea9-242b2e53ab41" />
 
 # Sample Output
