@@ -18,12 +18,11 @@ where $u$ denotes the state variable, $\lambda$ denotes the parameters (discreti
 # Examples of Objective Functions
 ## Integrated Response
 An integrated response is meant for cases where the simulation produces a scalar QoI (as an integrated quantity) and the user wants to find the model input parameters that force the QoI to match a given target value.  The misfit for an integrated response takes the following form:
-
+<img width="573" alt="integrated_response" src="https://github.com/user-attachments/assets/e475f5ec-8884-4f82-8c07-804bcd074961" />
 
 where $r(u,\lambda,x)$ is the user-defined response function, $\overline{q}$ is the user-defined target value. An example of an integrated response objective is
 <img width="673" alt="Screenshot 2024-12-24 at 9 59 45 AM" src="https://github.com/user-attachments/assets/c956c637-aafd-474b-be84-0aea82a39b45" />
 
-![image](https://github.com/user-attachments/assets/9e3bce0c-6f02-4476-a3a5-76dee3a6c021)
 
 ## Integrated Control
 An integrated control attempts to force the state, or some function of the state, to match a given target function over all space and time.  This involves matching (or minimizing the misfit) significantly more data than the integrated response.
