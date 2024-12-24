@@ -13,12 +13,10 @@ MrHyDE support several different types of objective functions for optimization a
 
 <img width="465" alt="Screenshot 2024-12-16 at 5 01 26 PM" src="https://github.com/user-attachments/assets/4492a17f-85f7-449c-bc30-c0d93469a606" />
 
-where $u$ denotes the state variable, $\lambda$ denotes the parameters (discretized or active), $f_i(u,\lambda)$ is a misfit function, $w_i$ is the weight on this misfit function, $R_{i,j}(\lambda)$ is a regularization term, and $\eta_{i,j}$ is the weight on this regularization term. Multiple misfit functions are allowed, but currently these can only the weighted average can be optimized.
-\begin{equation*}
-x=4
-\end{equation*}
+where $u$ denotes the state variable, $\lambda$ denotes the parameters (discretized or active), $f_i(u,\lambda)$ is a misfit function, $w_i$ is the weight on this misfit function, $R_{i,j}(\lambda)$ is a regularization term, and $\eta_{i,j}$ is the weight on this regularization term. Multiple misfit functions are allowed, but only the weighted average will be optimized.  Multi-objective optimization is not supported at this time. 
 
 # Examples of Objective Functions
+## Integrated Response
 
 # Examples of Regularization Functions
 
