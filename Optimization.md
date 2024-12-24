@@ -18,18 +18,28 @@ where $u$ denotes the state variable, $\lambda$ denotes the parameters (discreti
 # Examples of Objective Functions
 ## Integrated Response
 An integrated response is meant for cases where the simulation produces a scalar QoI (as an integrated quantity) and the user wants to find the model input parameters that force the QoI to match a given target value.  The misfit for an integrated response takes the following form:
+![image](https://github.com/user-attachments/assets/28a10d43-22b3-47af-9a2f-64c2b778f779)
 
-where $r(u,\lambda,x)$ is the response function, $\overline{q}$ is a given target value. An example of an integrated response objective is
+where $r(u,\lambda,x)$ is the user-defined response function, $\overline{q}$ is the user-defined target value. An example of an integrated response objective is
 <img width="673" alt="Screenshot 2024-12-24 at 9 59 45 AM" src="https://github.com/user-attachments/assets/c956c637-aafd-474b-be84-0aea82a39b45" />
 
 
 ## Integrated Control
+An integrated control attempts to force the state, or some function of the state, to match a given target function over all space and time.  This involves matching (or minimizing the misfit) significantly more data than the integrated response.
+The misfit function for an integrated control is given by:
+
+where $r(u,\lambda,x)$ is the user-defined response function and $q(x)$ is the user-defined target function. An example of an integrated response objective is
+
+An example input file snippet is given below:
 <img width="671" alt="Screenshot 2024-12-24 at 10 01 30 AM" src="https://github.com/user-attachments/assets/e53998e6-416b-4e29-8911-1151b2195fc7" />
 
 ## Discrete Control
+
+An example input file snippet is given below:
 <img width="677" alt="Screenshot 2024-12-24 at 10 01 44 AM" src="https://github.com/user-attachments/assets/08941be1-dbc3-411e-9a7a-50b0f0f33076" />
 
 ## Sensors
+An example input file snippet is given below:
 <img width="672" alt="Screenshot 2024-12-24 at 10 01 54 AM" src="https://github.com/user-attachments/assets/5fe12d7d-8461-4078-a724-ab3ce9233738" />
 
 # Examples of Regularization Functions
