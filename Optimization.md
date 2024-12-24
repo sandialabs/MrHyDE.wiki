@@ -19,7 +19,9 @@ where $u$ denotes the state variable, $\lambda$ denotes the parameters (discreti
 ## Integrated Response
 An integrated response is meant for cases where the simulation produces a scalar QoI (as an integrated quantity) and the user wants to find the model input parameters that force the QoI to match a given target value.  The misfit for an integrated response takes the following form:
 
+<p align="center">
 <img width="573" alt="integrated_response" src="https://github.com/user-attachments/assets/e475f5ec-8884-4f82-8c07-804bcd074961" />
+</p>
 
 where $r(u,\lambda,x)$ is the user-defined response function, $\overline{q}$ is the user-defined target value. An example of an integrated response objective is
 <img width="673" alt="Screenshot 2024-12-24 at 9 59 45 AM" src="https://github.com/user-attachments/assets/c956c637-aafd-474b-be84-0aea82a39b45" />
