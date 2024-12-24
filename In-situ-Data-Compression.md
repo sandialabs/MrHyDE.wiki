@@ -3,8 +3,11 @@ MrHyDE does allow the user to store a proportion of the data and recompute the r
 
 MrHyDE has a very simple capability to detect and exploit structure in the form of redundancies in this data.  As a preprocessing step, it can determine the set of unique reference-to-physical Jacobians and then store only the data associated with the unique entries.  This database/dictionary is then used whenever this information is required.  For some applications, e.g., those utilizing uniform or extruded meshes, the savings can be nearly 99%.  As an added bonus, by storing and reusing this data frequently, less memory is moved around and the applications may run up to 20% faster in our experience.  In the figure below, we plot the pareto front associated with varying the storage  proportion from 0% to 100%.  We also plot the data point associated with using the data-compression. 
 
+![mrhyde-partial-storage](https://github.com/user-attachments/assets/a3863f52-72eb-47ea-9b09-ac7311de0158)
+
+
 <p align="center">
-![mrhyde-partial-storage](https://github.com/user-attachments/assets/8db5f79f-949e-4a59-9974-d0e8b6c6b0a0)
+
 </p>
 
 Of course, not every mesh has this redundancy.  Recent work has sought to enhance this redundancy through a novel r-adaptive mesh refinement procedure, but this is not incorporated into MrHyDE.  We suggest that one should only use this in situ data compression when this structure is  known to be present.  
