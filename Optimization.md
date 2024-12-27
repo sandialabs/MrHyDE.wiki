@@ -25,8 +25,11 @@ An integrated response is meant for cases where the simulation produces a scalar
 <img width="573" alt="integrated_response" src="https://github.com/user-attachments/assets/e475f5ec-8884-4f82-8c07-804bcd074961" />
 </p>
 
+
 where $r(u,\lambda,x)$ is the user-defined response function, $\overline{q}$ is the user-defined target value. An example of an integrated response objective is
 <img width="673" alt="Screenshot 2024-12-24 at 9 59 45 AM" src="https://github.com/user-attachments/assets/c956c637-aafd-474b-be84-0aea82a39b45" />
+
+<img width="544" alt="image" src="https://github.com/user-attachments/assets/7cb2f602-41dc-4ccb-b2e1-27b4157c4d8d" />
 
 
 ## Integrated Control
