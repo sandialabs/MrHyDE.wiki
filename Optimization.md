@@ -8,6 +8,8 @@ A full derivation of the adjoint-based gradient is beyond the intended scope of 
 * MrHyDE does not support Hessians or Hessian-vector products at this time (future work).
 * The adjoint gradients are supported for multi-step time integrators, but not for multi-stage
 integrators. This is work in progress.
+* For sensor (pointwise) objectives, one must be careful to measure quantities that behave nicely as the mesh is refined.  Not everything that can be included in an objective function lives in $L^{\infty}$.
+* For all objectives except for sensors, MrHyDE will measure the objective at each time step and weight this by $\Delta t$ (see below).  This is to maintain consistency as the number of time steps are increased.  Sensors are only measured at certain times, so they do not require this re-weighting.
 
 MrHyDE support several different types of objective functions for optimization and inversion. The general form of the objective function is given by:
 
