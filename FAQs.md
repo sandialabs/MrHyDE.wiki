@@ -39,4 +39,5 @@ Increase this number as high as you need.  Then, recompile MrHyDE.
 > If your time integration method can be represented as a Butcher tableau, then you can do this from the input file. See `MrHyDE/regression/ODE/custom` for an example.  Otherwise, this might be more complicated.
 20. My problem is running slowly.  How can I speed it up?
 > The first question I would ask is: what part of the code is running slowly?  MrHyDE has solid timer coverage, but this output is turned off by default.  You can enable it by adding `print timers: true` on the same level as `verbosity` and `debug level` in the input file.  Increasing the verbosity to at least 10 will also print the timers.  Keep in mind that some timers are subsets of other timers.
-21. 
+21. How do I add a new regression test?
+> Create a new directory under `regression`.  This can be within one of the existing directories or a new one.  The python script that runs the tests is recursive and will find it.  Copy the input files and the `mrhyde.tst` file from an existing test and modify to suit your test.  From the new directory, run the tests, e.g., `python3 ../../runtests.py`.  This will fail, but it will create a file called `mrhyde.log`.  If this output looks correct, move the `.log` file to a `.gold` file.  Your test should now pass.
