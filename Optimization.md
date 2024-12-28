@@ -21,6 +21,36 @@ where $u$ denotes the state variable, $z$ denotes the parameters or controls, $f
 Multiple misfit functions are allowed, but only the weighted average will be optimized.  Multi-objective optimization is not supported at this time. 
 
 # Defining/Using Parameters and Controls
+MrHyDE has a customized parameter manager 
+whose sole responsibility is to deal with the various types of parameters available in MrHyDE. These types are:
+* **Active** These are scalar or vector parameters that are eligible for sensitivities, i.e., adjoint-based gradients.  Active parameters can be static, i.e., constant over time, or dynamic which may take different values on each time step.  The default is always static.
+* **Inactive** These are scalar or vector parameters that are not eligible for sensitivities. These are never updated from their initial values.
+* **Stochastic** These are scalar or vector parameters that are not eligible for sensitivities, but are randomly distributed according to a user-defined distribution.  They are assigned new values for each realization of a UQ study.
+* **Discretized** These are parameters/controls that represent discretized fields. Other codes often call these distributed parameters. In MrHyDE, these parameters can use any of the available discretizations. The parameter manager sets up a Panzer DOF manager for these discretized parameters, the linear algebra interface is able to set up up linear algebra objects, i.e., vectors and matrices, associated with them, and sensitivities are available through the postprocess manager.  Discretized parameters can also be either static or dynamic.
+The user can define any of these parameters from within the Parameters sublist in the input file. To define an inactive parameter, we set:
+Note that MrHyDe does not (yet) have a discretized stochastic parameters, i.e., it cannot handle random fields directly.  It can handle random fields in a Karhunen-Loeve expansion, which only requires a basis and a vector of uncertain parameters.
+
+The user can define any of these parameters from within the Parameters sublist in the input file. To define an inactive parameter, we set:
+
+<p align="center">
+<img width="712" alt="Screenshot 2024-12-27 at 8 39 19 PM" src="https://github.com/user-attachments/assets/02f207f3-ba31-4041-ae64-009c887feac7" />
+</p>
+
+Changing this to an active parameter only requires modifying the `usage` flag to `active`.
+To define two stochastic parameters, one uniform and one Gaussian, we set:
+
+<p align="center">
+<img width="713" alt="Screenshot 2024-12-27 at 8 40 59 PM" src="https://github.com/user-attachments/assets/b413bb88-7f7d-4e50-89e2-076ce2b0120e" />
+</p>
+
+To define a discretized parameter, we set:
+
+<p align="center">
+<img width="708" alt="Screenshot 2024-12-27 at 8 41 37 PM" src="https://github.com/user-attachments/assets/73c95d7a-eb70-44f3-b635-b30f9edfd7ee" />
+</p>
+
+To make this parameter dynamic, we add `dynamic: true`.
+
 
 # Examples of Objective Functions
 ## Integrated Response
