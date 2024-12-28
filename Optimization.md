@@ -40,8 +40,10 @@ In MrHyDE, we approximate this objective function by discretizing over time:
 where $N_t$ is the number of time steps, $\Delta t_n$ is the corresponding step size and $t_{n+1}$ is the right-end point of the subinterval.
 
 An example of an integrated response objective is
-<img width="673" alt="Screenshot 2024-12-24 at 9 59 45 AM" src="https://github.com/user-attachments/assets/c956c637-aafd-474b-be84-0aea82a39b45" />
 
+<p align="center">
+<img width="673" alt="Screenshot 2024-12-24 at 9 59 45 AM" src="https://github.com/user-attachments/assets/c956c637-aafd-474b-be84-0aea82a39b45" />
+</p>
 
 
 ## Integrated Control
@@ -51,18 +53,30 @@ The misfit function for an integrated control is given by:
 where $r(u,\lambda,x)$ is the user-defined response function and $q(x)$ is the user-defined target function. An example of an integrated response objective is
 
 An example input file snippet is given below:
+
+<p align="center">
 <img width="671" alt="Screenshot 2024-12-24 at 10 01 30 AM" src="https://github.com/user-attachments/assets/e53998e6-416b-4e29-8911-1151b2195fc7" />
+</p>
 
 ## Discrete Control
 
 An example input file snippet is given below:
+
+<p align="center">
 <img width="677" alt="Screenshot 2024-12-24 at 10 01 44 AM" src="https://github.com/user-attachments/assets/08941be1-dbc3-411e-9a7a-50b0f0f33076" />
+</p>
 
 ## Sensors
 An example input file snippet is given below:
+
+<p align="center">
 <img width="672" alt="Screenshot 2024-12-24 at 10 01 54 AM" src="https://github.com/user-attachments/assets/5fe12d7d-8461-4078-a724-ab3ce9233738" />
+</p>
 
 # Examples of Regularization Functions
+
+<p align="center">
 <img width="718" alt="Screenshot 2024-12-24 at 10 02 06 AM" src="https://github.com/user-attachments/assets/68cd9484-66a0-4ef8-aea9-242b2e53ab41" />
+</p>
 
 # Sample Output
