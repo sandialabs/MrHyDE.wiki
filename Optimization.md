@@ -50,7 +50,22 @@ An example of an integrated response objective is
 An integrated control attempts to force the state, or some function of the state, to match a given target function over all space and time.  This involves matching (or minimizing the misfit) significantly more data than the integrated response.
 The misfit function for an integrated control is given by:
 
-where $r(u,\lambda,x)$ is the user-defined response function and $q(x)$ is the user-defined target function. An example of an integrated response objective is
+<p align="center">
+<img width="381" alt="image" src="https://github.com/user-attachments/assets/d8163104-df08-4f5f-af49-85474c486c3f" />
+</p>
+
+where $g(u,z,x,t)$ is the user-defined function.  The most common use case will define this function as
+
+<p align="center">
+<img width="373" alt="image" src="https://github.com/user-attachments/assets/c76af5ba-2994-4cc3-907e-4a9414ed5f22" />
+</p>
+
+where $r(u,z,x,t)$ is a user-defined response function and $q(x,t)$ is a user-defined target function.
+It is not required for the function to have this form.
+The integrals for the integrated control are approximated in the same way as the integrals for the integrated response.
+However, these two objective functions are quite different.  An integrated response is modifying the parameters to match a scalar quantity of interest, while the integrated control is typically trying to force the response function to match the target function over all space and time.  
+
+An example of an integrated response objective is
 
 An example input file snippet is given below:
 
