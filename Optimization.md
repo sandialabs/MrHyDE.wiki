@@ -14,10 +14,11 @@ integrators. This is work in progress.
 MrHyDE support several different types of objective functions for optimization and inversion. The general form of the objective function is given by:
 
 <p align="center">
-<img width="424" alt="image" src="https://github.com/user-attachments/assets/3b1aa04e-226a-4830-92af-74ae1e79d6bb" />
+<img width="459" alt="image" src="https://github.com/user-attachments/assets/bc9fe7ca-51a1-4cac-b86e-dc02eac5f498" />
 </p>
 
-where $u$ denotes the state variable, $z$ denotes the parameters or controls, $f_i(u,z)$ is a misfit function, $w_i$ is the weight on this misfit function, $R_{i,j}(z)$ is a regularization term, and $\eta_{i,j}$ is the weight on this regularization term. Multiple misfit functions are allowed, but only the weighted average will be optimized.  Multi-objective optimization is not supported at this time. 
+where $u$ denotes the state variable, $z$ denotes the parameters or controls, $f_i(u,z)$ is a misfit function, $w_i$ is the weight on this misfit function, $R_{i,r}(z)$ is a regularization term, and $\eta_{i,r}$ is the weight on this regularization term. 
+Multiple misfit functions are allowed, but only the weighted average will be optimized.  Multi-objective optimization is not supported at this time. 
 
 # Defining/Using Parameters and Controls
 
