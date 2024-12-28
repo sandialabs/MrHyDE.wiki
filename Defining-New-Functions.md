@@ -1,0 +1,1 @@
+Describe the function manager and how the use can define almost anything from the input file.
