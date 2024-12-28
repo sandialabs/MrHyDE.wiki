@@ -5,8 +5,9 @@ At a high-level, the function manager is easy to describe. It takes functions, g
 
 A tree is further decomposed into branches and leafs. A branch corresponds to an operation on some data, e.g., plus, times, sin, exp, etc., and a leaf corresponds to a known quantity, e.g., something stored in the workset. A function gets evaluated by working down branches until leafs are found, and then working back up. An example of a decomposed function is shown in the figure below. 
 
+<p align="center">
 <img width="582" alt="Screenshot 2024-12-27 at 9 12 52 PM" src="https://github.com/user-attachments/assets/5131dccb-7bb9-4df5-ab1c-abf7f80f7cd0" />
-
+</p>
 
 The function gets broken down into simpler components until everything is expressed as a leaf or a function of a leaf. In terms of a graph, the nodes represent data and the edges represent operators. The built-in leafs are shaded green, while a potentially unknown leaf is shaded in red. If the user has defined $\alpha$ as another function or as a parameter, then this function will decompose properly. Otherwise, an error will occur.
 
