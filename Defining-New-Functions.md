@@ -1,6 +1,7 @@
 MrHyDE is designed such that most users will only need to understand how the physics modules interact with the input files.
 One of the key mechanisms to enable this interaction is through some customized capabilities in MrHyDE to interpret arbitrarily complex strings in the input files.
-This is enabled by the MrHyDE function manager and interpreter.
+This is enabled by the MrHyDE function manager and interpreter, and allows the user to define complicated source functions, coefficients, boundary conditions, and even couplings between physics modules.
+
 At a high-level, the function manager is easy to describe. It takes functions, given as strings, defined by the user, the physics modules or elsewhere in MrHyDE, picks them apart looking for operations and data it knows about, and builds a tree structure to evaluate the function. Each function corresponds to a tree, and trees can belong to one of several forests. In MrHyDE, a forest is a collection of trees that all use the same evaluation points. There are only three forests in MrHyDE, although adding more would be straightforward). These forests are associated with the volumetric quadrature points, the side/face quadratures points, and individual points (for sensors and other pointwise evaluations).
 
 A tree is further decomposed into branches and leafs. A branch corresponds to an operation on some data, e.g., plus, times, sin, exp, etc., and a leaf corresponds to a known quantity, e.g., something stored in the workset. A function gets evaluated by working down branches until leafs are found, and then working back up. An example of a decomposed function is shown in the figure below. 
