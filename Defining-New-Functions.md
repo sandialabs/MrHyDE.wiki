@@ -1,1 +1,28 @@
-Describe the function manager and how the use can define almost anything from the input file.
+MrHyDE is designed such that most users will only need to understand how the physics modules interact with the input files.
+One of the key mechanisms to enable this interaction is through some customized capabilities in MrHyDE to interpret arbitrarily complex strings in the input files.
+This is enabled by the MrHyDE function manager and interpreter.
+At a high-level, the function manager is easy to describe. It takes functions, given as strings, defined by the user, the physics modules or elsewhere in MrHyDE, picks them apart looking for operations and data it knows about, and builds a tree structure to evaluate the function. Each function corresponds to a tree, and trees can belong to one of several forests. In MrHyDE, a forest is a collection of trees that all use the same evaluation points. There are only three forests in MrHyDE, although adding more would be straightforward). These forests are associated with the volumetric quadrature points, the side/face quadratures points, and individual points (for sensors and other pointwise evaluations).
+
+A tree is further decomposed into branches and leafs. A branch corresponds to an operation on some data, e.g., plus, times, sin, exp, etc., and a leaf corresponds to a known quantity, e.g., something stored in the workset. A function gets evaluated by working down branches until leafs are found, and then working back up. An example of a decomposed function is shown in the figure below. 
+
+<img width="582" alt="Screenshot 2024-12-27 at 9 12 52 PM" src="https://github.com/user-attachments/assets/5131dccb-7bb9-4df5-ab1c-abf7f80f7cd0" />
+
+
+The function gets broken down into simpler components until everything is expressed as a leaf or a function of a leaf. In terms of a graph, the nodes represent data and the edges represent operators. The built-in leafs are shaded green, while a potentially unknown leaf is shaded in red. If the user has defined $\alpha$ as another function or as a parameter, then this function will decompose properly. Otherwise, an error will occur.
+
+Here is a summary of the various types of data that the function manager understands:
+* **Constant scalar quantities** For example, “2/34” or “pi”.
+* **Spatial coordinates** Use only “x”, “y” or “z”. These cannot be used as names of any other
+variables.
+* **Time** Use only “t”. This cannot be used as the name of any other variable.
+* **Scalar state variables** These can be used in a straightforward manner, e.g., “e”.
+* **Vector state variables** These need to be specified component-wise using “[ ]”, e.g., “B[x]”.
+* **Derivatives of state variables** For HGRAD variables, the gradient is a vector, so we use “grad(e)[x]”. For the divergence of an HDIV variable, we just use “div(u)” since the divergence gives a scalar. For the curl of an HCURL variable, we use “curl(E)[y]”.
+* **Scalar parameters** Any parameter defined in the Parameters sublist can be used. For scalar parameters, we just use the name, e.g., “p”.
+*Vector parameters** For vector parameters, we use the name with the component, e.g., “p[1]”. 
+* **Discretized parameters** These are treated identical to state variables, including derivatives of the
+parameters.
+Auxiliary variables These are also treated identical to state variables. These have not been tested much at this time.
+Functions Any function can be used as a variable, e.g., “gamma” as above.
+The function manager also understands a number of standard mathematical operations:
++, -, *, /, ^, sin, cos, tan, exp, log, abs, <, > , sqrt
