@@ -8,6 +8,15 @@ Incorporating this initial information also regularizes the problem in the sense
 <img width="304" alt="image" src="https://github.com/user-attachments/assets/5d71847c-5eb7-4c9b-8fc0-ffc62b0444e2" />
 </p>
 
-where $\pi^{\text{init}}_{\Lambda}$ is the initial density, $\pi^{\text{obs}}_{\cal D}$ is the observed density, $\pi^{\text{pred}}_{\cal D}$ is the predicted density (the pushforward of the initial), and $\pi^{\text{up}}_{\Lambda}$ is the updated density.
+where $Q(\lambda)$ is the map from input parameters to quantities of interest (QoI).  
+We see that the updated density is given by the product of the initial density and the ratio of the observed to the predicted (the pushforward of the initial).  We usually assume the initial and observed densities are given, but practically, we only need the ability to sample from the initial and the observed can be approximated from data.  The predicted density, in the denominator of the ratio, must be approximated using some form of density estimation.  The algorithm in MrHyDE follows these steps:
+1. Generate a set of samples from the initial density.
+2. Evaluate the model and the QoI for each of these samples.
+3. Construct an approximation of the predicted density using Gaussian kernel density estimation.
+4. Compute the ratio of observed and predicted densities at each sample point.
+5. Output the value of the ratio for each sample.
+6. (Optional) Perform rejection sampling using the ratio and output a set of samples from the updated density.
+
+Note that in the above procedure, all of the computations take place in the QoI space, which is often much lower-dimensional than the input space.
 
 MrHyDE provides the ability to post-process a forward UQ study using samples from the initial density and can either reweight these samples or perform rejection sampling to provide information about the updated density.  However, DCI is fairly straightforward to implement since it only requires some form of density estimation (on the QoI, not on the input parameters) and simple rejection sampling.  Most of the published work on DCI used data from high-fidelity computational models, such as those provided by MrHyDE, but the actual DCI scripts were in Matlab or Python.
