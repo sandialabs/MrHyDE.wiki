@@ -17,6 +17,7 @@ Here is a summary of the various types of data that the function manager underst
 * **Spatial coordinates** Use only “x”, “y” or “z”. These cannot be used as names of any other
 variables.
 * **Time** Use only “t”. This cannot be used as the name of any other variable.
+* **Normal vectors** These can only be used along a boundary or on the face/edge of an element.  As with other vector quantities, the component is required, e.g., "n[x]".
 * **Scalar state variables** These can be used in a straightforward manner, e.g., “e”.
 * **Vector state variables** These need to be specified component-wise using “[ ]”, e.g., “B[x]”.
 * **Derivatives of state variables** For HGRAD variables, the gradient is a vector, so we use “grad(e)[x]”. For the divergence of an HDIV variable, we just use “div(u)” since the divergence gives a scalar. For the curl of an HCURL variable, we use “curl(E)[y]”.
@@ -24,7 +25,14 @@ variables.
 *Vector parameters** For vector parameters, we use the name with the component, e.g., “p[1]”. 
 * **Discretized parameters** These are treated identical to state variables, including derivatives of the
 parameters.
-Auxiliary variables These are also treated identical to state variables. These have not been tested much at this time.
-Functions Any function can be used as a variable, e.g., “gamma” as above.
+* **Functions** Any function can be used as a variable in another function, e.g., “gamma” as above.
 The function manager also understands a number of standard mathematical operations:
-+, -, *, /, ^, sin, cos, tan, exp, log, abs, <, > , sqrt
+`+, -, *, /, ^, sin, cos, tan, exp, log, abs, <, > , sqrt`, and should utilize parenthesis properly.
+
+The following image shows a few functions and how one would add them to the `Functions` sublist in the MrHyDE input file:
+
+<p align="center">
+<img width="710" alt="Screenshot 2024-12-28 at 10 18 02 AM" src="https://github.com/user-attachments/assets/82c55beb-fe6c-4d35-9c7d-5c0ea8bf5986" />
+</p>
+
+Add a few
