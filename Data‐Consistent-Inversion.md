@@ -19,4 +19,8 @@ We see that the updated density is given by the product of the initial density a
 
 Note that in the above procedure, all of the computations take place in the QoI space, which is often much lower-dimensional than the input space.
 
-MrHyDE provides the ability to post-process a forward UQ study using samples from the initial density and can either reweight these samples or perform rejection sampling to provide information about the updated density.  However, DCI is fairly straightforward to implement since it only requires some form of density estimation (on the QoI, not on the input parameters) and simple rejection sampling.  Most of the published work on DCI used data from high-fidelity computational models, such as those provided by MrHyDE, but the actual DCI scripts were in Matlab or Python.
+While MrHyDE provides this ability to post-process a forward UQ study using samples from the initial density and can either reweight these samples or perform rejection sampling to provide information about the updated density, DCI is fairly straightforward to implement since it only requires some form of density estimation (on the QoI, not on the input parameters) and simple rejection sampling.  Most of the published work on DCI used data from high-fidelity computational models, such as those provided by MrHyDE, but the actual DCI scripts were in Matlab or Python.
+
+To perform DCI entirely within MrHyDE, the following settings should be specified in the input file:
+
+ADD INPUT FILE
