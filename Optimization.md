@@ -36,6 +36,7 @@ In MrHyDE, we approximate this objective function by discretizing over time:
 <p align="center">
 <img width="342" alt="image" src="https://github.com/user-attachments/assets/e580ef8d-961b-4e60-b6ac-2e034304b2dc" />
 </p>
+
 where $N_t$ is the number of time steps, $\Delta t_n$ is the corresponding step size and $t_{n+1}$ is the right-end point of the subinterval.
 
 An example of an integrated response objective is
