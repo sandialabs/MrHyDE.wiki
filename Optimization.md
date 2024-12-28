@@ -65,8 +65,6 @@ It is not required for the function to have this form.
 The integrals for the integrated control are approximated in the same way as the integrals for the integrated response.
 However, these two objective functions are quite different.  An integrated response is modifying the parameters to match a scalar quantity of interest, while the integrated control is typically trying to force the response function to match the target function over all space and time.  
 
-An example of an integrated response objective is
-
 An example input file snippet is given below:
 
 <p align="center">
@@ -74,6 +72,16 @@ An example input file snippet is given below:
 </p>
 
 ## Discrete Control
+A discrete control is similar to an integrated control in the sense that it seeks parameter values that cause the state to match a given target over all space/time.
+A key difference is in the data that is being matched.  The objective function for the discrete control is given by:
+
+<p align="center">
+<img width="387" alt="image" src="https://github.com/user-attachments/assets/4e777350-2567-4c29-af64-2363c421d1c3" />
+</p>
+
+where $\mathbf{U}$ is the Tpetra vector of degrees of freedom for the state, $\mathbf{T}$ is the Tpetra vector of degrees of freedom associated with the target solution, and $\| \cdot \|_2$ is the discrete ${\cal l}_2$ norm.
+The discretization in time is the same as the integrated control and integrated response.
+This particular objective function is typically used for demonstration purposes since one requires the Tpetra vector associated with the target.  This is usually obtained by first solving a forward problem using a data-generating set of parameters, and then trying to recover or approximate these parameters.  
 
 An example input file snippet is given below:
 
