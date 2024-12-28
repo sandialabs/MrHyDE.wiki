@@ -30,7 +30,9 @@ whose sole responsibility is to deal with the various types of parameters availa
 The user can define any of these parameters from within the Parameters sublist in the input file. To define an inactive parameter, we set:
 Note that MrHyDe does not (yet) have a discretized stochastic parameters, i.e., it cannot handle random fields directly.  It can handle random fields in a Karhunen-Loeve expansion, which only requires a basis and a vector of uncertain parameters.
 
-The user can define any of these parameters from within the Parameters sublist in the input file. To define an inactive parameter, we set:
+The user can define any of these parameters from within the Parameters sublist in the input file.  These can be used within physics modules directly or within strings defined elsewhere in the input file.  For vector parameters, you will need to provide which scalar component to use, e.g., `rho(2)`.  
+
+To define an inactive parameter, we set:
 
 <p align="center">
 <img width="712" alt="Screenshot 2024-12-27 at 8 39 19 PM" src="https://github.com/user-attachments/assets/02f207f3-ba31-4041-ae64-009c887feac7" />
