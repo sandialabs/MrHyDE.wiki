@@ -27,14 +27,20 @@ Multiple misfit functions are allowed, but only the weighted average will be opt
 An integrated response is meant for cases where the simulation produces a scalar QoI (as an integrated quantity) and the user wants to find the model input parameters that force the QoI to match a given target value.  The misfit for an integrated response takes the following form:
 
 <p align="center">
-<img width="573" alt="integrated_response" src="https://github.com/user-attachments/assets/e475f5ec-8884-4f82-8c07-804bcd074961" />
+<img width="544" alt="image" src="https://github.com/user-attachments/assets/7cb2f602-41dc-4ccb-b2e1-27b4157c4d8d" />
 </p>
 
+where $r(u,z,x)$ is the user-defined response function, $\overline{q}$ is the user-defined target value. 
+In MrHyDE, we approximate this objective function by discretizing over time:
 
-where $r(u,\lambda,x)$ is the user-defined response function, $\overline{q}$ is the user-defined target value. An example of an integrated response objective is
+<p align="center">
+<img width="342" alt="image" src="https://github.com/user-attachments/assets/e580ef8d-961b-4e60-b6ac-2e034304b2dc" />
+</p>
+where $N_t$ is the number of time steps, $\Delta t_n$ is the corresponding step size and $t_{n+1}$ is the right-end point of the subinterval.
+
+An example of an integrated response objective is
 <img width="673" alt="Screenshot 2024-12-24 at 9 59 45 AM" src="https://github.com/user-attachments/assets/c956c637-aafd-474b-be84-0aea82a39b45" />
 
-<img width="544" alt="image" src="https://github.com/user-attachments/assets/7cb2f602-41dc-4ccb-b2e1-27b4157c4d8d" />
 
 
 ## Integrated Control
