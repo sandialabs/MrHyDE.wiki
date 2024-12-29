@@ -39,7 +39,9 @@ Solution verification is a critical component of V&V and MrHyDE provides the abi
 <img width="707" alt="Screenshot 2024-12-29 at 2 29 03 PM" src="https://github.com/user-attachments/assets/158e297c-528b-4b7e-82cc-1451172fa98e" />
 </p>
 
-However, this won’t actually compute anything since the user also needs to provide true solutions to compare against. MrHyDE automatically selects the solutions and norms based on the user-provided true solutions within the `Postprocess` sublist. For example, providing:
+However, this won’t actually compute anything since the user also needs to provide true solutions to compare against. MrHyDE automatically selects the solutions and norms based on the user-provided true solutions within the `Postprocess` sublist. 
+For vector variables, we use rectangular brackets to denote specific components. 
+For example, if B is a vector variable, one can compute the vector $L^2$ norm by defining true solutions for B[x], B[y], B[z]. Similarly, the error for the divergence of B or the curl of B can be enabled by defining true solutions for div(B), or any of curl(B)[x], curl(B)[y] or curl(B)[z]. For example, providing:
 
 <p align="center">
 <img width="715" alt="Screenshot 2024-12-29 at 2 29 14 PM" src="https://github.com/user-attachments/assets/c2836a0c-46a4-4f97-97c8-bb079440ec7a" />
@@ -68,8 +70,6 @@ where $T_h$ is a mesh, $E_h$ is the skeleton of the mesh, and $|\gamma|$ is the 
 Computing the norm of the error in the gradient is enabled by defining true solutions for each of the components of the gradient. 
 MrHyDE will throw a fault if only a subset of the components are given true solutions.
 
-For vector variables, we use rectangular brackets to denote specific components. 
-For example, if B is a vector variable, one can compute the vector $L^2$ norm by defining true solutions for B[x], B[y], B[z]. Similarly, the error for the divergence of B or the curl of B can be enabled by defining true solutions for div(B), or any of curl(B)[x], curl(B)[y] or curl(B)[z].
 
 # Generating Responses and Other Data
 Make sure to describe the postprocess manager's record and report functions.
