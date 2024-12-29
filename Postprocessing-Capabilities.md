@@ -72,4 +72,28 @@ MrHyDE will throw an error if only a subset of the components are given true sol
 MrHyDE will also throw an error if an improper request is made, e.g., providing expressions for the true curl of a solution that does not use an HCURL basis. 
 
 # Generating Responses and Other Data
-Make sure to describe the postprocess manager's record and report functions.
+In general, the postprocess manager is responsible for taking a state solution at the end of each time step and extracting the necessary information from it before it is removed from memory (MrHyDE does not store the state over time unless necessary).
+This includes visualization and verification as described above, but one often wants to extract a small number of QoI from the state vector for various purposes.  MrHyDE has two types of responses: integrated and pointwise (sensors).
+
+## Integrated Responses
+In MrHyDE, there are actually several ways to compute an integrated response.
+This simplest way is to reuse the optimization objective function and store the response function it utilizes.  This approach makes it easy to then perform optimization on the same quantities.  To enable this, one needs to define an objective function and ask it to save the response values:
+
+<p align="center">
+<img width="656" alt="Screenshot 2024-12-29 at 4 07 32 PM" src="https://github.com/user-attachments/assets/a05ea501-f690-4a06-ad61-328178c2b4ed" />
+</p>
+
+Note that in this case, the objective 
+
+## Sensor Responses
+Sensors are simply pointwise evaluations of user-defined functions, objective functions or solution fields. It is up to the user to use caution in the proper use of pointwise quantities, as the solution may not possess sufficient regularity for such quantities to be well-defined and converge properly as the mesh is refined.
+There are three ways to generate the physical locations for sensors:
+* Exodus Import: If the Exodus file contains sensors, then these can be imported automatically. This is rarely used and may not be tested very well.
+* Grid: If the sensors can be defined on a uniform grid, then the grid bounds and spacings are sufficient to specify the sensor locations.
+* Text File: For arbitrary point clouds, use the text input file format. The file should contain only the physical locations of each sensor. Format is $N\times d$, where $N$ is the number of points and $d$ is the spatial dimension.
+
+Similar to integrated responses, the easiest way to generate sensor response data is to go through the optimization objective functions.  In this case we would define:
+
+<p align="center">
+<img width="672" alt="Screenshot 2024-12-29 at 4 10 07 PM" src="https://github.com/user-attachments/assets/9969ea9f-8c1b-4ac7-94d3-dd1655d8b0b4" />
+</p>
