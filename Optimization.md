@@ -139,8 +139,10 @@ We see that it is necessary to provide separate files for the sensor locations (
 
 # Examples of Regularization Functions
 
+The regularization functions can be any function of the parameter, but should not depend on the state. 
+$L^2$, $H^1$, and total variation regularization can be implemented in this way from the input file. 
+Note that the regularization functions are tied to an objective function and an objective function can be associated with multiple regularization functions. For example, the following code adds two regularization terms: one a volumetric $L^2$ term and one a boundary $H^1$ (gradient) term.
+
 <p align="center">
 <img width="718" alt="Screenshot 2024-12-24 at 10 02 06 AM" src="https://github.com/user-attachments/assets/68cd9484-66a0-4ef8-aea9-242b2e53ab41" />
 </p>
-
-# Sample Output
