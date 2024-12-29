@@ -122,14 +122,21 @@ An example input file snippet is given below:
 </p>
 
 ## Sensors
-Sensors are a bit different from the previously described objective functions.  These are pointwise (in space and time) measurements of functions of the state (and other variables).  Settings this up requires defining both the sensor locations and the data that needs to be matched.  One needs to be careful to only measure quantities that are well-behaved in a pointwise sense.
+Sensors are a bit different from the previously described objective functions.  These are pointwise (in space and time) measurements of functions of the state (and other variables).  Settings this up requires defining both the sensor locations and the data that needs to be matched.  One should be careful to only measure quantities that are well-behaved in a pointwise sense, but MrHyDE will allow almost any function to be evaluated pointwise.  This capability is the main motivation for the `point` forest in the function manager and some functionality in the workset.  In some ways, sensors are treated as another quadrature rule, but the sensors are rarely distributed evenly amongst the elements - some have several sensors and some have none.  The objective function for sensors is given by:
 
+<p align="center">
+<img width="442" alt="image" src="https://github.com/user-attachments/assets/1ee848c0-7de2-44bf-829d-8050f13af0d8" />
+</p>
 
-An example input file snippet is given below:
+where $q_{i,j}$ is the measured quantity at sensor $j$ at time $t_i$.
+It is currently assumed that all sensors collect data at each measurement time, $t_i$.  MrHyDE does not adjust the time steps so that they align with the measurement times - this is up to the user.  The response function
+An example input file is given below:
 
 <p align="center">
 <img width="672" alt="Screenshot 2024-12-24 at 10 01 54 AM" src="https://github.com/user-attachments/assets/5fe12d7d-8461-4078-a724-ab3ce9233738" />
 </p>
+
+We see that it is necessary to provide separate files for the sensor locations (physical locations in space) and the data.  In the data file, the first row is the measurement times, and subsequent rows give data at these times.  Regarding the sensor locations, it is best to avoid placing sensors on element boundaries or at the nodes of the mesh.  Many quantities are continuous across elements, but some are not, so there can be variance in the objective function depending on which element is identified as the owner of a sensor.
 
 # Examples of Regularization Functions
 
