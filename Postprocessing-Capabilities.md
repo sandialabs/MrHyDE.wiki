@@ -68,8 +68,8 @@ and the L2-face norm of the error in the solution:
 where $T_h$ is a mesh, $E_h$ is the skeleton of the mesh, and $|\gamma|$ is the measure of the face denoted by $\gamma$.  The factor of $1/2$ is to account for the fact that each face/edge on the interior of the mesh is counted twice.
 
 Computing the norm of the error in the gradient is enabled by defining true solutions for each of the components of the gradient. 
-MrHyDE will throw a fault if only a subset of the components are given true solutions.
-
+MrHyDE will throw an error if only a subset of the components are given true solutions.
+MrHyDE will also throw an error if an improper request is made, e.g., providing expressions for the true curl of a solution that does not use an HCURL basis. 
 
 # Generating Responses and Other Data
 Make sure to describe the postprocess manager's record and report functions.
