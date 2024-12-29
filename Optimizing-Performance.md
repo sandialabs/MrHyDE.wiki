@@ -1,7 +1,7 @@
 While MrHyDE has been designed to enable the rapid prototyping of new models and BFS algorithms, there comes a need for performance.  Both speed and efficient memory usage are critical aspects of performance.  The in-situ data compression capabilities to enable efficient memory usage are described elsewhere, so we focus on optimizing speed on this page.
 
 Here are some guidelines:
-* First and foremost, print the timers.  This can be done by setting `verbosity` to 10 or higher, or setting `print timers' to `true`.  
+* First and foremost, print the timers.  This can be done by setting `verbosity` to 10 or higher, or setting `print timers` to `true`.  
 * If you are only using one MPI rank, try running on more.  For most problems, MrHyDE will scale very well with respect to the number of MPI ranks.  However, if you are using a direct solver, this may not be the case.
 * Pay attention to portions of the code that have a wide range between the min and max performance over MPI ranks.  Check for load-balancing issues.  For example, if the boundary residual is the most expensive calculation, there will be processors with many boundary elements and processors with none.
 * If the assembly time is larger than the solver time, consider increasing the `workset size` under the `Solver` sublist.  This determines the  number of elements that get processed together (sometimes using on-node parallelism).  A workset size of 1 is never optimal.  At least 100 is recommended - even in serial.
