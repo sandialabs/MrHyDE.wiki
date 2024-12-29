@@ -122,6 +122,9 @@ An example input file snippet is given below:
 </p>
 
 ## Sensors
+Sensors are a bit different from the previously described objective functions.  These are pointwise (in space and time) measurements of functions of the state (and other variables).  Settings this up requires defining both the sensor locations and the data that needs to be matched.  One needs to be careful to only measure quantities that are well-behaved in a pointwise sense.
+
+
 An example input file snippet is given below:
 
 <p align="center">
