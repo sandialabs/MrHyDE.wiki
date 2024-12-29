@@ -35,4 +35,7 @@ The following image shows a few functions and how one would add them to the `Fun
 <img width="710" alt="Screenshot 2024-12-28 at 10 18 02 AM" src="https://github.com/user-attachments/assets/82c55beb-fe6c-4d35-9c7d-5c0ea8bf5986" />
 </p>
 
-Add a few comments on limitations
+We conclude this page with a few comments on the current limitations in using functions:
+* MrHyDE does provide some error checking for cyclic graphs, undefined variables, and extra/missing parenthesis.  However, it is mostly up to the user to make sure the syntax in their expression is correct.  See `regression/functions/Valid` for a set of valid functions, and `regression/functions/Invalid` for a few input files that make mistakes.  The latter are not regression tests since they all trigger Teuchos exceptions, but running them does show the output MrHyDE provides.
+* The functions can be fairly complex, but not arbitrarily complex.  There is a limit on the number of recursions for each tree.  This is currently set to 50, and could be increased, but this is already a fairly complex string.
+* While the function manager is quite convenient as it allows the user to define almost anything from the input file, it is also typically slower to implement complex functions in this way - especially on a GPU.  Navigating each branch requires launching another kernel, and complex functions have many branches.  Efficiency can be regained by implementing the function directly in the physics module in C++.
