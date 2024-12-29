@@ -129,8 +129,7 @@ Sensors are a bit different from the previously described objective functions.  
 </p>
 
 where $q_{i,j}$ is the measured quantity at sensor $j$ at time $t_i$.
-It is currently assumed that all sensors collect data at each measurement time, $t_i$.  MrHyDE does not adjust the time steps so that they align with the measurement times - this is up to the user.  The response function
-An example input file is given below:
+It is currently assumed that all sensors collect data at each measurement time, $t_i$.  MrHyDE does not adjust the time steps so that they align with the measurement times - this is up to the user.  The response function can be an arbitrary function of the state, parameters, etc.  An example input file is given below:
 
 <p align="center">
 <img width="672" alt="Screenshot 2024-12-24 at 10 01 54 AM" src="https://github.com/user-attachments/assets/5fe12d7d-8461-4078-a724-ab3ce9233738" />
