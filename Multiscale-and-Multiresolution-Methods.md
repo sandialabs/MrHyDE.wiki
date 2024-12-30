@@ -119,7 +119,51 @@ We note that $\partial F_f/\partial u_f = J_f$, which we have already computed. 
 which typically involves one additional linear solve per degree-of-freedom in $u_c$. Since the matrix is already assembled and numerically factorized, this sensitivity propagation is typically faster than the actual subgrid nonlinear solve for $u_f$.
 
 ## Transient Case
+For transient simulations, we consider separately the cases where the nonlinear elimination occurs before or after the discretization in time. If we first discretize the coupled system in time, e.g., with a diagonally implicit RK scheme, and then perform nonlinear elimination to compute each of the stage solutions, then we call this synchronous time integration. Conversely, if the coarse scale and fine scale equations evolve at different time scales, then we might want to pursue a multirate formulation where the fine scale equation uses a different time integrator than the coarse scale equation. We refer to this as asynchronous time integration.
 
 ### Synchronous Time Integration
+First, we consider the simpler case where we discretize in time and then perform nonlinear elimination. Note that this does imply that both the coarse and fine scale equations evolve at the same rate. Recall that in MrHyDE, time integration schemes are implemented using a Butcher tableau and a BDF formula. Once discretized, we solve a sequence of nonlinear systems
+
+<p align="center">
+<img width="271" alt="Screenshot 2024-12-29 at 8 55 36 PM" src="https://github.com/user-attachments/assets/7e5b16b5-806a-47cf-b3b0-83fcd824a5cd" />
+</p>
+
+for the stage solutions $z_{f,i}$ and $z_{c,i}$, where $g$ and $m$ involve the current, and possibly previous, stage solutions, and the step solutions are computed using
+
+<p align="center">
+<img width="259" alt="Screenshot 2024-12-29 at 8 56 57 PM" src="https://github.com/user-attachments/assets/da22b85e-790d-4365-bac2-50657e8f8ec9" />
+</p>
+
+The reduced version of this problem solves
+
+<p align="center">
+<img width="289" alt="Screenshot 2024-12-29 at 8 57 18 PM" src="https://github.com/user-attachments/assets/c7c4878c-2667-4d32-80bf-f7a298ad8891" />
+</p>
+
+for $z_{c,i}$.
 
 ### Asynchronous Time Integration
+The asynchronous case is more complicated due to the fact that the coarse and fine scale integrators each have their own time step size, BDF formula and Butcher tableau. In addition, if the fine scale integrator uses a finer step size, then the coarse scale solution needs to be interpolated in time. For simplicity, we describe the solution process assuming we are using a Backward Euler integrator at both the coarse and fine scale, with $M$ substeps at the fine scale. Other variations are implemented and the solution process is similar.
+
+Given $u_{c,n}$, the reduced version of the problem solves
+
+<p align="center">
+<img width="305" alt="Screenshot 2024-12-29 at 9 01 02 PM" src="https://github.com/user-attachments/assets/1ee29040-d651-47d1-bb38-8c457b31a8c3" />
+</p>
+
+where we have used the fact that the backward Euler scheme is fairly simple to omit $g$ and $m$. Assuming that $u_{f,n}$ is given, we need to time step the fine scale model to obtain $u_{f,n+1}$ and
+$\partial u_{f,n+1}/\partial u_{c,n+1}$. We obtain this by taking $M$ subgrid time steps to go from $t_n$ to $t_{n+1}$. To simplify the notation, we set $u_f^{(0)} = u_{f,n}$ and compute
+
+<p align="center">
+<img width="339" alt="Screenshot 2024-12-29 at 9 01 48 PM" src="https://github.com/user-attachments/assets/fa447408-481d-4d8b-b0cf-1724aac6525b" />
+</p>
+
+where $t^{(k)} = t^{(k)} + k\Delta t_f$ and $p(t^{(k)}, u_{c,n+1})$ denotes the interplant of $u_{c,n+1}$ in time at $t^{(k)}$.  At the
+end, we set $u_{f,n+1} = u_f^{(M)}$. To compute $\partial u_{f,n+1} / \partial u_{c,n+1}$, we need to propagate this through the
+solution sequence appropriately. For ease of notation, set $v^{(k)} = \partial u_{f}^{(k)}/\partial u_{c,n+1}$. Then we have
+
+<p align="center">
+<img width="336" alt="Screenshot 2024-12-29 at 9 02 14 PM" src="https://github.com/user-attachments/assets/9a251341-0b92-4bd0-82b5-1381213ad270" />
+</p>
+
+where $v^{(0)} = 0$ and we set $\partial u_{f,n+1}/\partial u_{c,n+1} = v^{(M)}$. 
