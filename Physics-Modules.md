@@ -25,7 +25,9 @@ for all $v \in V$. While this example is linear, any of the contributions can be
 
 
 # Solving Multi-physics Problems
-Any number of physics modules can be added to a simulation and solved simultaneously.  
+Any number of physics modules can be added to a simulation and solved fully coupled or iteratively.  In this section, we focus on the fully-coupled case and the next section will illustrate the iteratively coupled case.
+
+The key to enabling both of these cases is the workset object.  Worksets span both physics modules and physics sets, which are groups of physics modules.  They always know the latest available solutions for all physics in the problem and can provide this information at the integration points for any variable, e.g.:
 
 # Physics Sets
 
