@@ -25,6 +25,7 @@ for all $v \in V$. While this example is linear, any of the contributions can be
 
 
 # Solving Multi-physics Problems
+Any number of physics modules can be added to a simulation and solved simultaneously.  
 
 # Physics Sets
 
