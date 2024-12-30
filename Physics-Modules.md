@@ -43,5 +43,13 @@ While one can solve this system of equations, they are not yet coupled together.
 Here, we have set the convection velocities to be the fluid velocities and introduced a nonlinear source term in the Navier Stokes equation that depends on the concentration of the advected field.  Thus, there is a two-way coupling between these equations.  
 
 # Physics Sets
+The concept of physics sets was recently introduced into MrHyDE to allow for multiphysics systems to be iteratively coupled and to enable operator splitting time-integration methods, such the leap-frog scheme for Maxwell's equations.
+The idea is quite simple.  Each _physics set_ is a group of equations that are solved together.  Going back to the example in the previous section, the following input file would create two physics sets:
+
+<p align="center">
+<img width="656" alt="Screenshot 2024-12-30 at 2 32 24 PM" src="https://github.com/user-attachments/assets/eabb7d23-c863-4e39-907e-df4cbf38b4bd" />
+</p>
+
+Sets are solved in the order they are given in `physics set names`.  Therefore, this input file would instruct MrHyDE to first solve the fluid equations, then solve the CDR equation.  By itself, this is just one way coupling since the fluid has not seen the updated values from the CDR equation.  If this is a transient problem, then this is a first-order operator splitting method.  However, one can also introduce subcycling between the physics sets to converge (hopefully) to the fully coupled solution.  Of course, convergence of such operator decomposition schemes is not guaranteed.
 
 # Existing Modules
