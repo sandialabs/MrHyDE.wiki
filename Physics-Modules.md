@@ -26,8 +26,21 @@ for all $v \in V$. While this example is linear, any of the contributions can be
 
 # Solving Multi-physics Problems
 Any number of physics modules can be added to a simulation and solved fully coupled or iteratively.  In this section, we focus on the fully-coupled case and the next section will illustrate the iteratively coupled case.
+The key to enabling both of these cases is the workset object.  Worksets span both physics modules and physics sets, which are groups of physics modules.  They always know the latest available solutions for all physics in the problem and can provide this information at the integration points for any variable, regardless of the physics module.
 
-The key to enabling both of these cases is the workset object.  Worksets span both physics modules and physics sets, which are groups of physics modules.  They always know the latest available solutions for all physics in the problem and can provide this information at the integration points for any variable, e.g.:
+Setting up a multiphysics system is simple:
+
+<p align="center">
+<img width="669" alt="Screenshot 2024-12-30 at 2 19 27 PM" src="https://github.com/user-attachments/assets/7158be81-38d5-47b4-b882-3d0f09625e8c" />
+</p>
+
+While one can solve this system of equations, they are not yet coupled together.  One simple way to couple the equations is through the definitions of source terms and coefficients.  Both the Navier Stokes module and the convection-diffusion-reaction (cdr) module can read in functions defined in the input file, so we couple the equations through these:
+
+<p align="center">
+<img width="670" alt="Screenshot 2024-12-30 at 2 20 03 PM" src="https://github.com/user-attachments/assets/bf737a6c-e03a-4040-93df-1c7e4c1400d8" />
+</p>
+
+Here, we have set the convection velocities to be the fluid velocities and introduced a nonlinear source term in the Navier Stokes equation that depends on the concentration of the advected field.  Thus, there is a two-way coupling between these equations.  
 
 # Physics Sets
 
