@@ -24,7 +24,7 @@ The weak formulation seeks $u\in V = H^1(\Omega)$ such that,
 for all $v \in V$. While this example is linear, any of the contributions can be nonlinear in $u$. Thanks to the utilization of automatic differentiation, the Jacobian is automatically computed from the residual, regardless of the complexity in residuals.
 
 
-# Solving Multi-physics Problems
+# Solving Fully Coupled Multi-physics Problems
 Any number of physics modules can be added to a simulation and solved fully coupled or iteratively.  In this section, we focus on the fully-coupled case and the next section will illustrate the iteratively coupled case.
 The key to enabling both of these cases is the workset object.  Worksets span both physics modules and physics sets, which are groups of physics modules.  They always know the latest available solutions for all physics in the problem and can provide this information at the integration points for any variable, regardless of the physics module.
 
@@ -42,7 +42,7 @@ While one can solve this system of equations, they are not yet coupled together.
 
 Here, we have set the convection velocities to be the fluid velocities and introduced a nonlinear source term in the Navier Stokes equation that depends on the concentration of the advected field.  Thus, there is a two-way coupling between these equations.  
 
-# Physics Sets
+# Physics Sets and Iterative Coupling
 The concept of physics sets was recently introduced into MrHyDE to allow for multiphysics systems to be iteratively coupled and to enable operator splitting time-integration methods, such the leap-frog scheme for Maxwell's equations.
 The idea is quite simple.  Each _physics set_ is a group of equations that are solved together.  Going back to the example in the previous section, the following input file would create two physics sets:
 
@@ -51,5 +51,3 @@ The idea is quite simple.  Each _physics set_ is a group of equations that are s
 </p>
 
 Sets are solved in the order they are given in `physics set names`.  Therefore, this input file would instruct MrHyDE to first solve the fluid equations, then solve the CDR equation.  By itself, this is just one way coupling since the fluid has not seen the updated values from the CDR equation.  If this is a transient problem, then this is a first-order operator splitting method.  However, one can also introduce subcycling between the physics sets to converge (hopefully) to the fully coupled solution.  Of course, convergence of such operator decomposition schemes is not guaranteed.
-
-# Existing Modules
