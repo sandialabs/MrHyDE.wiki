@@ -12,7 +12,7 @@ Sometimes, a user will want to generate a set of samples offline and then use Mr
 <img width="662" alt="Screenshot 2024-12-31 at 8 50 03 PM" src="https://github.com/user-attachments/assets/1653c7ef-688e-481a-9b81-2b137e5022eb" />
 </p>
 
-Of course, performing a proper UQ study assumes that the user has defined a set of stochastic parameters than can be changed for each realization:
+Performing a proper UQ study assumes that the user has defined a set of stochastic parameters than can be changed for each realization, e.g.:
 
 <p align="center">
 <img width="665" alt="Screenshot 2024-12-31 at 8 56 52 PM" src="https://github.com/user-attachments/assets/dcb93120-f9f5-46b7-9082-96de85c18de7" />
