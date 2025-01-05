@@ -48,3 +48,5 @@ In each of these case, MrHyDE will print out some diagnostic information:
 </p>
 
 This output came from the regression test in `MrHyDE/regression/DCI/Gaussian-Observed`.  We see that the mean of the ratio of the observed and predicted gives a value reasonably close to one.  This example only uses 100 samples for the forward UQ study to allow for rapid regression testing.  Increasing the number of samples gives a value much closer to 1.0.  In addition, we see that the mean and variance of pushforward of the updated density are close to the given values of 0.0 and 1.0e-4.  The estimate of the information gained (measured by the KL-divergence) and the acceptance rate from performing rejection sampling are just for informational purposes and are not used for verification/validation purposes.
+
+MrHyDE will also produce a file called `DCI_output.dat` which contains the values of the QoI, the predicted density, the observed density, and whether the sample was accepted or rejected.
