@@ -1,15 +1,15 @@
 Data-consistent inversion (DCI) is a measure-theoretic inversion technique which seeks to solve specific class of stochastic inverse problems.  Namely, given an observed (or target) probability measure/density on quantities of interest and a computational model, DCI seeks a probability measure/density on model inputs such that the corresponding push-forward measure/density matches the observed/target.  In other words, it seeks a pullback probability measure.  
 
 Of course, as with many inverse problems, the solution is not guaranteed to exist or to be unique. 
-Both existence and uniqueness can be obtained if one regularizes the problem by incorporating prior knowledge or an _initial_ guess about the model inputs. Existence of a solution can be guaranteed through what we call the _predictability assumption_ which guarantees that the push-forward of the initial guess through the computational model can predict all of the data.  This is mathematically described as requiring that the observed measure is absolutely continuous with respect to the push-forward of the initial.  
-Incorporating this initial information also regularizes the problem in the sense that the solution is unique given a choice of initial.  The DCI solution to this inverse problem is called the _updated measure/density_:
+Both existence and uniqueness can be obtained if one regularizes the problem by incorporating prior knowledge or an _initial_ guess about the model inputs. Existence of a solution can be guaranteed through what we call the _predictability assumption_ which guarantees that the push-forward of the initial guess through the computational model can predict all of the data.  This is mathematically described as requiring that the observed measure is absolutely continuous with respect to the push-forward of the initial.  Incorporating this initial information also regularizes the problem in the sense that the solution is unique given a choice of initial.  The DCI solution to this inverse problem is called the _updated measure/density_:
 
 <p align="center">
 <img width="304" alt="image" src="https://github.com/user-attachments/assets/5d71847c-5eb7-4c9b-8fc0-ffc62b0444e2" />
 </p>
 
 where $Q(\lambda)$ is the map from input parameters to quantities of interest (QoI).  
-We see that the updated density is given by the product of the initial density and the ratio of the observed to the predicted (the pushforward of the initial).  We usually assume the initial and observed densities are given, but practically, we only need the ability to sample from the initial and the observed can be approximated from data.  The predicted density, in the denominator of the ratio, must be approximated using some form of density estimation.  The algorithm in MrHyDE follows these steps:
+We see that the updated density is given by the product of the initial density and the ratio of the observed to the predicted (the pushforward of the initial).  We usually assume the initial and observed densities are given, but practically, we only need the ability to sample from the initial and the observed can be approximated from data.  The predicted density, in the denominator of the ratio, must be approximated using some form of density estimation.  MrHyDE provides this ability to post-process a forward UQ study using samples from the initial density and can either reweight these samples or perform rejection sampling to provide information about the updated density.  
+The algorithm in MrHyDE follows these steps:
 1. Generate a set of samples from the initial density.
 2. Evaluate the model and the QoI for each of these samples.
 3. Construct an approximation of the predicted density using Gaussian kernel density estimation.
@@ -17,10 +17,25 @@ We see that the updated density is given by the product of the initial density a
 5. Output the value of the ratio for each sample.
 6. (Optional) Perform rejection sampling using the ratio and output a set of samples from the updated density.
 
-Note that in the above procedure, all of the computations take place in the QoI space, which is often much lower-dimensional than the input space.
+Note that in the above procedure, all of the density approximations take place in the QoI space, which is often much lower-dimensional than the input space.
 
-While MrHyDE provides this ability to post-process a forward UQ study using samples from the initial density and can either reweight these samples or perform rejection sampling to provide information about the updated density, DCI is fairly straightforward to implement since it only requires some form of density estimation (on the QoI, not on the input parameters) and simple rejection sampling.  Most of the published work on DCI used data from high-fidelity computational models, such as those provided by MrHyDE, but the actual DCI scripts were in Matlab or Python.
+To perform DCI within MrHyDE, the following settings should be specified in the input file:
 
-To perform DCI entirely within MrHyDE, the following settings should be specified in the input file:
+<p align="center"> 
+<img width="665" alt="Screenshot 2025-01-05 at 8 05 23 AM" src="https://github.com/user-attachments/assets/c3b35df4-3ff1-4def-8a68-84bcbd9c1e7b" />
+</p>
 
-ADD INPUT FILE
+This particular yaml block comes from the regression test in `MrHyDE/regression/DCI/Gaussian-Observed`.  We see that the requested analysis mode is `DCI`, but we also need to provide a `UQ` settings sub-block.  The forward UQ problem is defined by this block and the initial distribution given to the stochastic parameters (not shown here).  Then, DCI is performed as a postprocessing step given an observed (or target) distribution on the QoI.  Here, we use a Gaussian distribution with a particular mean and variance.  A uniform distribution can also be used:
+
+<p align="center"> 
+<img width="660" alt="Screenshot 2025-01-05 at 8 08 53 AM" src="https://github.com/user-attachments/assets/d7c61860-230d-4748-bc12-2454618bba8d" />
+</p>
+
+Both the Gaussian and uniform observed distributions are currently limited to 1-dimensional QoI, though this would be easy to generalize.  A third option for defining the observed distribution is through data:
+
+<p align="center"> 
+<img width="667" alt="Screenshot 2025-01-05 at 8 10 30 AM" src="https://github.com/user-attachments/assets/b6a2e79c-0bdf-4a1c-ad36-7eb8f14005f6" />
+</p>
+
+Here, we do not provide a functional form of the observed density and allow MrHyDE to use its internal Gaussian kernel density estimator to approximate the observed density - similar to how it approximates the predicted density.  This capability is not limited to 1-dimensional QoI, but of course, density estimation scales poorly with dimension.
+
