@@ -5,4 +5,6 @@ There are several ways to incorporate experimental (or synthetic) data into a si
 
 Incorporating output data in a simulation is described in the [Optimization](https://github.com/sandialabs/MrHyDE/wiki/Optimization) and [Data-Consistent Inversion](https://github.com/sandialabs/MrHyDE/wiki/Data%E2%80%90Consistent-Inversion) pages.  We focus the rest of this page on incorporating input data.
 
-Mention data from file and data from exodus mesh.
+Obviously if the data is simply a scalar, then one can simply define a scalar parameter as described in [Optimization](https://github.com/sandialabs/MrHyDE/wiki/Optimization).  If one has a set of samples for a particular parameter, e.g., the parameter is stochastic and set of samples have been generated elsewhere, one can perform a UQ study using a user-defined set of parameters as described in [Optimization](https://github.com/sandialabs/MrHyDE/wiki/UncertaintyWuantification).  
+
+It is a bit more complicated to incorporate data from a spatially varying field.  MrHyDE assumes that this data is given at *seed* locations in physical space and the values for each element are computed using a nearest neighbor algorithm in `Compadre`.  The seeds are not assumed to be associated with the mesh and can be completely unstructured.
