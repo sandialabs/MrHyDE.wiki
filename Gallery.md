@@ -11,3 +11,5 @@ Add pictures and movies later
 * SWE movie
 * Dog bone from paper
 * OED from paper
+
+![Ibeam_r4_grains](https://github.com/user-attachments/assets/9f78d6f2-06bd-4985-a4d6-56b1fbc1b666)
