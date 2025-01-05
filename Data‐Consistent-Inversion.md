@@ -31,11 +31,20 @@ This particular yaml block comes from the regression test in `MrHyDE/regression/
 <img width="660" alt="Screenshot 2025-01-05 at 8 08 53 AM" src="https://github.com/user-attachments/assets/d7c61860-230d-4748-bc12-2454618bba8d" />
 </p>
 
+See `MrHyDE/regression/DCI/Uniform-Observed` for more details.
+
 Both the Gaussian and uniform observed distributions are currently limited to 1-dimensional QoI, though this would be easy to generalize.  A third option for defining the observed distribution is through data:
 
 <p align="center"> 
 <img width="667" alt="Screenshot 2025-01-05 at 8 10 30 AM" src="https://github.com/user-attachments/assets/b6a2e79c-0bdf-4a1c-ad36-7eb8f14005f6" />
 </p>
 
-Here, we do not provide a functional form of the observed density and allow MrHyDE to use its internal Gaussian kernel density estimator to approximate the observed density - similar to how it approximates the predicted density.  This capability is not limited to 1-dimensional QoI, but of course, density estimation scales poorly with dimension.
+Here, we do not provide a functional form of the observed density and allow MrHyDE to use its internal Gaussian kernel density estimator to approximate the observed density - similar to how it approximates the predicted density.  This capability is not limited to 1-dimensional QoI, but of course, density estimation scales poorly with dimension.  See `MrHyDE/regression/DCI/Data-Driven-Observed` for more details.
 
+In each of these case, MrHyDE will print out some diagnostic information:
+
+<p align="center"> 
+<img width="659" alt="Screenshot 2025-01-05 at 8 12 45 AM" src="https://github.com/user-attachments/assets/ffa91cc3-831c-4ced-846b-a6092aacee98" />
+</p>
+
+This output came from the regression test in `MrHyDE/regression/DCI/Gaussian-Observed`.  We see that the mean of the ratio of the observed and predicted gives a value reasonably close to one.  This example only uses 100 samples for the forward UQ study to allow for rapid regression testing.  Increasing the number of samples gives a value much closer to 1.0.  In addition, we see that the mean and variance of pushforward of the updated density are close to the given values of 0.0 and 1.0e-4.  The estimate of the information gained (measured by the KL-divergence) and the acceptance rate from performing rejection sampling are just for informational purposes and are not used for verification/validation purposes.
