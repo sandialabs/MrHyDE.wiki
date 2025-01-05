@@ -80,7 +80,7 @@ In MrHyDE, there are actually several ways to compute an integrated response.
 This simplest way is to reuse the optimization objective function and store the response function it utilizes.  This approach makes it easy to then perform optimization on the same quantities.  To enable this, one needs to define an objective function and ask it to save the response values:
 
 <p align="center">
-<img width="656" alt="Screenshot 2024-12-29 at 4 07 32 PM" src="https://github.com/user-attachments/assets/a05ea501-f690-4a06-ad61-328178c2b4ed" />
+<img width="662" alt="Screenshot 2025-01-05 at 7 56 26 AM" src="https://github.com/user-attachments/assets/7aeb21dd-e05e-4fa8-9982-d4e3bde549f9" />
 </p>
 
 Note that in this case, the objective 
