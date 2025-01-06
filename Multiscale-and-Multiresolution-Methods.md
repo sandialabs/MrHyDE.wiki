@@ -1,4 +1,4 @@
-## General Description
+# General Description
 MrHyDE is designed to use heterogeneous computational architectures to enable concurrent multiscale modeling and simulation. The general form of a coupled multiscale system is:
 
 <p align="center">
@@ -167,9 +167,3 @@ solution sequence appropriately. For ease of notation, set $v^{(k)} = \partial u
 </p>
 
 where $v^{(0)} = 0$ and we set $\partial u_{f,n+1}/\partial u_{c,n+1} = v^{(M)}$. 
-
-# Multiscale Hybridized Methods
-
-
-# Dynamic Adaptive Subgrid Modeling
-
