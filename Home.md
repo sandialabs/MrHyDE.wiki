@@ -13,4 +13,4 @@ MrHyDE does not come with a graphical user interface (GUI) and it is expected th
 * A basic data-consistent inversion capability that provides an introduction to stochastic inversion;
 * A data integration capability for incorporating field and scalar data;
 
-To learn more and to start using MrHyDE, please see the [Getting Started](https://github.com/sandialabs/MrHyDE/wiki/GettingStarted) page.
+To learn more and to start using MrHyDE, please see the [Getting Started](https://github.com/sandialabs/MrHyDE/wiki/Getting-Started) page.
