@@ -6,12 +6,12 @@ MrHyDE does not come with a graphical user interface (GUI) and it is expected th
 
 **Key Features:**
 * Enables rapid prototyping of complex [multiphysics](https://github.com/sandialabs/MrHyDE/wiki/Physics-Modules) and [multiscale](https://github.com/sandialabs/MrHyDE/wiki/Multiscale-and-Multiresolution-Methods) systems;
-* Easy to scale up problems and provides scalable [performance](https://github.com/sandialabs/MrHyDE/wiki/Optimizing-Performance) on modern heterogeneous computational architectures;
-* Robust user interface that allows a user to modify an existing set of equations directly from the input file in arbitrarily complex ways;
-* Automated adjoint and multiscale capabilities;
-* Interface to the [Rapid Optimization Library (ROL)](https://rol.sandia.gov/) for large-scale PDE-constrained optimization;
-* A basic data-consistent inversion capability that provides an introduction to stochastic inversion;
-* A data integration capability for incorporating field and scalar data;
-* In situ data compression to optimize memory usage;
+* Easy to scale up problems and provides scalable [performance](https://github.com/sandialabs/MrHyDE/wiki/Optimizing-Performance) on modern [heterogeneous](https://github.com/sandialabs/MrHyDE/wiki/Utilizing-Heterogeneous-Nodes) computational architectures;
+* Robust [user interface](https://github.com/sandialabs/MrHyDE/wiki/User%E2%80%90Defined-Functions) that allows a user to modify an existing set of equations directly from the input file in arbitrarily complex ways;
+* Automated [adjoint](https://github.com/sandialabs/MrHyDE/wiki/Optimization) and [multiscale](https://github.com/sandialabs/MrHyDE/wiki/Multiscale-and-Multiresolution-Methods) capabilities;
+* Interface to the [Rapid Optimization Library (ROL)](https://rol.sandia.gov/) for large-scale PDE-constrained [optimization](https://github.com/sandialabs/MrHyDE/wiki/Optimization);
+* A basic [data-consistent inversion](https://github.com/sandialabs/MrHyDE/wiki/Data%E2%80%90Consistent-Inversion) (DCI) capability that provides an introduction to stochastic inversion;
+* A [data-integration](https://github.com/sandialabs/MrHyDE/wiki/Incorporating-Data) capability for incorporating field and scalar data;
+* In situ [data-compression](https://github.com/sandialabs/MrHyDE/wiki/In-situ-Data-Compression) to optimize memory usage;
 
 To learn more and to start using MrHyDE, please see the [Getting Started](https://github.com/sandialabs/MrHyDE/wiki/Getting-Started) page.
