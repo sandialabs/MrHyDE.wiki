@@ -1,11 +1,12 @@
-link:./Home[Home]
+link:./Home[Home] +
+link:./Getting-Started[Getting Started] +
+link:./FAQs[FAQs]
 
 {empty} +
 
 .Features
 [%collapsible%open]
 ====
-* link:./Getting-Started[Getting Started]
 * link:./Physics-Modules[Physics Modules]
 * link:./Multiscale-and-Multiresolution-Methods[Multiscale and Multiresolution Methods]
 * link:./Numerical-Optimization[Numerical Optimization]
@@ -17,7 +18,6 @@ link:./Home[Home]
 * link:./Performance-Tuning[Performance Tuning]
 * link:./User‐Defined-Functions[User Defined Functions]
 * link:./Utilizing-Heterogeneous-Nodes[Utilizing Heterogeneous Nodes]
-* link:./FAQs[FAQs]
 ====
 
 {empty} +
