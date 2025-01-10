@@ -1,10 +1,7 @@
 * link:./Home[Home]
 * link:./Numerical-Optimization[Numerical Optimization]
 * link:./Performance-Tuning[Performance Tuning]
-
-//-
-
-.Examples
+* .Examples
 [%collapsible]
 ====
 . link:./Maxwell[Maxwell's Equations]
