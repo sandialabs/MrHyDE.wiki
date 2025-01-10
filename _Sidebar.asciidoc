@@ -13,17 +13,17 @@ link:./FAQs[FAQs]
 .Features
 [%collapsible%open]
 ====
-* link:./Physics-Modules[Physics Modules]
-* link:./Multiscale-and-Multiresolution-Methods[Multiscale and Multiresolution Methods]
-* link:./Numerical-Optimization[Numerical Optimization]
-* link:./Uncertainty-Quantification[Uncertainty Quantification]
-* link:./Data‐Consistent-Inversion[Data-Consistent Inversion]
-* link:./Incorporating-Data[Incorporating Data]
-* link:./In-situ-Data-Compression[In-situ Data Compression]
-* link:./Postprocessing-Capabilities[Postprocessing Capabilities]
-* link:./Performance-Tuning[Performance Tuning]
-* link:./User‐Defined-Functions[User Defined Functions]
-* link:./Utilizing-Heterogeneous-Nodes[Utilizing Heterogeneous Nodes]
+** link:./Physics-Modules[Physics Modules]
+** link:./Multiscale-and-Multiresolution-Methods[Multiscale and Multiresolution Methods]
+** link:./Numerical-Optimization[Numerical Optimization]
+** link:./Uncertainty-Quantification[Uncertainty Quantification]
+** link:./Data‐Consistent-Inversion[Data-Consistent Inversion]
+** link:./Incorporating-Data[Incorporating Data]
+** link:./In-situ-Data-Compression[In-situ Data Compression]
+** link:./Postprocessing-Capabilities[Postprocessing Capabilities]
+** link:./Performance-Tuning[Performance Tuning]
+** link:./User‐Defined-Functions[User Defined Functions]
+** link:./Utilizing-Heterogeneous-Nodes[Utilizing Heterogeneous Nodes]
 ====
 
 .Examples
