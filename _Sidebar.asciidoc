@@ -1,5 +1,5 @@
 .Examples
 [%collapsible]
 ====
-. link:./Examples/Maxwell/Maxwell.md[Maxwell's Equations]
+. link:./Examples/Maxwell/Maxwell[Maxwell's Equations]
 ====
