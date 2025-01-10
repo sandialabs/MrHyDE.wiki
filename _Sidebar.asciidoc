@@ -1,1 +1,3 @@
 link:./Home[Home]
+link:./Numerical-Optimization[Numerical Optimization]
+link:./Maxwell[Maxwell's Equations]
