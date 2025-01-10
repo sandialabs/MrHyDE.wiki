@@ -30,6 +30,6 @@ link:./FAQs[FAQs]
 .Examples
 [%collapsible%open]
 ====
-.horizontal
+[horizontal]
 link:./Maxwell[Maxwell's Equations]:: 1
 ====
