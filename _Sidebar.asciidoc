@@ -1,6 +1,8 @@
-. link:./Home[Home]
-. link:./Numerical-Optimization[Numerical Optimization]
-. link:./Performance-Tuning[Performance Tuning]
+* link:./Home[Home]
+* link:./Numerical-Optimization[Numerical Optimization]
+* link:./Performance-Tuning[Performance Tuning]
+
+//-
 
 .Examples
 [%collapsible]
