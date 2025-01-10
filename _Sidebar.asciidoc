@@ -4,8 +4,6 @@ link:./Getting-Started[Getting Started]
 {empty} +
 link:./FAQs[FAQs]
 
-{empty} +
-
 .*Features*
 [%collapsible%open]
 ====
