@@ -1,5 +1,5 @@
-link:./Home[Home] +
-link:./Getting-Started[Getting Started] +
+link:./Home[Home] ++
+link:./Getting-Started[Getting Started] ++
 link:./FAQs[FAQs]
 
 {empty} +
