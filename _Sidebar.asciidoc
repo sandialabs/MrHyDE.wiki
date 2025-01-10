@@ -1,4 +1,4 @@
-=== Menu
+=== MrHyDE
 :hide-uri-scheme:
 
 * link:./Home[Home]
@@ -8,7 +8,7 @@
 {empty} +
 
 .Examples
-[%collapsible]
+[%collapsible%open]
 ====
 . link:./Maxwell[Maxwell's Equations]
 ====
