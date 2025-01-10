@@ -39,6 +39,17 @@ Both the Gaussian and uniform observed distributions are currently limited to 1-
 <img width="667" alt="Screenshot 2025-01-05 at 8 10 30 AM" src="https://github.com/user-attachments/assets/b6a2e79c-0bdf-4a1c-ad36-7eb8f14005f6" />
 </p>
 
+```yaml
+Analysis: 
+    analysis type: DCI
+    UQ:
+      seed: 123 
+      samples: 100
+    DCI:
+      observed type: data
+      observed file: observed.dat
+```
+
 Here, we do not provide a functional form of the observed density and allow MrHyDE to use its internal Gaussian kernel density estimator to approximate the observed density - similar to how it approximates the predicted density.  This capability is not limited to 1-dimensional QoI, but of course, density estimation scales poorly with dimension.  See `MrHyDE/regression/DCI/Data-Driven-Observed` for more details.
 
 In each of these case, MrHyDE will print out some diagnostic information:
