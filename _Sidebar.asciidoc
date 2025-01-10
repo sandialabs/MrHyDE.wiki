@@ -1,7 +1,12 @@
+:hide-uri-scheme:
+
 * link:./Home[Home]
 * link:./Numerical-Optimization[Numerical Optimization]
 * link:./Performance-Tuning[Performance Tuning]
-* .link:./Home[Home]
+
+{empty} +
+{empty} +
+
 .Examples
 [%collapsible]
 ====
