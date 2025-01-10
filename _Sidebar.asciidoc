@@ -6,7 +6,7 @@
 
 {empty} +
 
-.Examples
+.[.big]#Examples#
 [%collapsible]
 ====
 . link:./Maxwell[Maxwell's Equations]
