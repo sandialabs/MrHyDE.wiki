@@ -1,4 +1,4 @@
-= Menu
+=== Menu
 :hide-uri-scheme:
 
 * link:./Home[Home]
