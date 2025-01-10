@@ -10,7 +10,7 @@ link:./FAQs[FAQs]
 
 {empty} +
 
-.**Features**
+.*Features*
 [%collapsible%open]
 ====
 {nbsp}{nbsp}{nbsp}link:./Physics-Modules[Physics Modules] +
@@ -26,7 +26,7 @@ link:./FAQs[FAQs]
 {nbsp}{nbsp}{nbsp}link:./Utilizing-Heterogeneous-Nodes[Utilizing Heterogeneous Nodes]
 ====
 
-.Examples
+.*Examples*
 [%collapsible%open]
 ====
 {nbsp}{nbsp}{nbsp}link:./Maxwell[Maxwell's Equations]
