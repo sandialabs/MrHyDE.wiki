@@ -1,1 +1,1 @@
-:toc:
+link:./Home[Home]
