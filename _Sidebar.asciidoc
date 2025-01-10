@@ -1,7 +1,7 @@
-link:./Home[Home] +
-
-link:./Getting-Started[Getting Started] +
-
+link:./Home[Home]
+{empty} +
+link:./Getting-Started[Getting Started]
+{empty} +
 link:./FAQs[FAQs]
 
 {empty} +
@@ -21,8 +21,6 @@ link:./FAQs[FAQs]
 * link:./User‐Defined-Functions[User Defined Functions]
 * link:./Utilizing-Heterogeneous-Nodes[Utilizing Heterogeneous Nodes]
 ====
-
-{empty} +
 
 .Examples
 [%collapsible%open]
