@@ -13,9 +13,9 @@ link:./FAQs[FAQs]
 .Features
 [%collapsible%open]
 ====
-- link:./Physics-Modules[Physics Modules] +
-- link:./Multiscale-and-Multiresolution-Methods[Multiscale and Multiresolution Methods] +
-- link:./Numerical-Optimization[Numerical Optimization] +
+* link:./Physics-Modules[Physics Modules] +
+* link:./Multiscale-and-Multiresolution-Methods[Multiscale and Multiresolution Methods] +
+* link:./Numerical-Optimization[Numerical Optimization] +
 * link:./Uncertainty-Quantification[Uncertainty Quantification]
 * link:./Data‐Consistent-Inversion[Data-Consistent Inversion]
 * link:./Incorporating-Data[Incorporating Data]
