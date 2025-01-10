@@ -1,7 +1,0 @@
-link:./Numerical-Optimization[Numerical Optimization]
-
-.Examples
-[%collapsible]
-====
-. link:./Examples/Maxwell/Maxwell.md[Maxwell's Equations]
-====
