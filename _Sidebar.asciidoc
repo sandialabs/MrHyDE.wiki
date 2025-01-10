@@ -1,4 +1,5 @@
-. link:./Numerical-Optimization[Numerical Optimization]
+link:./Numerical-Optimization[Numerical Optimization]
+
 .Examples
 [%collapsible]
 ====
