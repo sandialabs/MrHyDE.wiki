@@ -1,7 +1,11 @@
 link:./Home[Home]
+
 {empty} +
+
 link:./Getting-Started[Getting Started]
+
 {empty} +
+
 link:./FAQs[FAQs]
 
 {empty} +
