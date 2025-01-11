@@ -87,9 +87,17 @@ This includes visualization and verification as described above, but one often w
 In MrHyDE, there are actually several ways to compute an integrated response.
 This simplest way is to reuse the optimization objective function and store the response function it utilizes.  This approach makes it easy to then perform optimization on the same quantities.  To enable this, one needs to define an objective function and ask it to save the response values:
 
-<p align="center">
-<img width="662" alt="Screenshot 2025-01-05 at 7 56 26 AM" src="https://github.com/user-attachments/assets/7aeb21dd-e05e-4fa8-9982-d4e3bde549f9" />
-</p>
+```yaml
+Postprocess:
+    compute objective: true
+    compute sensitivities: false
+    Objective functions:
+      obj0:
+        type: integrated response
+        response: 'e'
+        save response data: true
+        weight: 0.0625
+```
 
 Note that in this case, the objective 
 
@@ -102,6 +110,24 @@ There are three ways to generate the physical locations for sensors:
 
 Similar to integrated responses, the easiest way to generate sensor response data is to go through the optimization objective functions.  In this case we would define:
 
-<p align="center">
-<img width="672" alt="Screenshot 2024-12-29 at 4 10 07 PM" src="https://github.com/user-attachments/assets/9969ea9f-8c1b-4ac7-94d3-dd1655d8b0b4" />
-</p>
+```yaml
+Postprocess: 
+    response type: pointwise
+    verification: compute errors
+    write solution: false
+    compute objective: false
+    compute responses: true
+    Objective functions:
+      objgrad:
+        type: sensors
+        sensor points file: sensor_points.dat
+        save sensor data: true
+        response: '(grad(e)[x])^2 + (grad(e)[y])^2'
+        weight: 1.0
+      objval:
+        type: sensors
+        sensor points file: sensor_points.dat
+        save sensor data: true
+        response: 'e'
+        weight: 1.0
+```
