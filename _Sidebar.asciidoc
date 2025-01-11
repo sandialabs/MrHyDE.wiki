@@ -1,4 +1,3 @@
-:autofit-option:
 link:./Home[Home]
 {empty} +
 link:./Getting-Started[Getting Started]
@@ -12,6 +11,7 @@ link:./FAQs[FAQs]
 .Features
 [%collapsible%open]
 ====
+[%autofit]
 {nbsp}{nbsp}{nbsp}link:./Physics-Modules[Physics Modules] +
 {nbsp}{nbsp}{nbsp}link:./User‐Defined-Functions[User-Defined Functions] +
 {nbsp}{nbsp}{nbsp}link:./Postprocessing-Capabilities[Postprocessing Capabilities] +
