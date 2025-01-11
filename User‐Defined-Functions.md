@@ -31,9 +31,14 @@ The function manager also understands a number of standard mathematical operatio
 
 The following image shows a few functions and how one would add them to the `Functions` sublist in the MrHyDE input file:
 
-<p align="center">
-<img width="710" alt="Screenshot 2024-12-28 at 10 18 02 AM" src="https://github.com/user-attachments/assets/82c55beb-fe6c-4d35-9c7d-5c0ea8bf5986" />
-</p>
+```yaml
+Functions:
+    thermal source: 8*(pi*pi)*sin(2*pi*x)*sin(2*pi*y)
+    density: 1.0+2.0*rho
+    rho: gamma*exp(-2.0*t)
+    gamma: 4.5
+    absgradE: abs(grad(e)[x]) + abs(grad(e)[y])
+```
 
 We conclude this page with a few comments on the current limitations in using functions:
 * MrHyDE does provide some error checking for cyclic graphs, undefined variables, and extra/missing parenthesis.  However, it is mostly up to the user to make sure the syntax in their expression is correct.  See `regression/functions/Valid` for a set of valid functions, and `regression/functions/Invalid` for a few input files that make mistakes.  The latter are not regression tests since they all trigger Teuchos exceptions, but running them does show the output MrHyDE provides.
