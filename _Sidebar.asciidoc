@@ -11,7 +11,7 @@ link:./FAQs[*FAQs*]
 .*Features*
 [%collapsible%open]
 ====
-{nbsp}{nbsp}{nbsp}link:./Physics-Modules[[large]Physics Modules] +
+{nbsp}{nbsp}{nbsp}link:./Physics-Modules[[.big]Physics Modules] +
 {nbsp}{nbsp}{nbsp}link:./User‐Defined-Functions[User-Defined Functions] +
 {nbsp}{nbsp}{nbsp}link:./Postprocessing-Capabilities[Postprocessing Capabilities] +
 {nbsp}{nbsp}{nbsp}link:./Incorporating-Data[Incorporating Data] +
