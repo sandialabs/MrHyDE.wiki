@@ -17,6 +17,8 @@ MrHyDE support several different types of objective functions for optimization a
 <img width="459" alt="image" src="https://github.com/user-attachments/assets/bc9fe7ca-51a1-4cac-b86e-dc02eac5f498" />
 </p>
 
+$$ F(u,z) = \sum_{i=1}^{N_{\text{obj}}} \left(\omega_i f_i(u,z) + \sum_{j=1}^{N_{i,r}} \eta_{i,j} R_{i,j}(z) \right), $$
+
 where $u$ denotes the state variable, $z$ denotes the parameters or controls, $f_i(u,z)$ is a misfit function, $w_i$ is the weight on this misfit function, $R_{i,r}(z)$ is a regularization term, and $\eta_{i,r}$ is the weight on this regularization term. 
 Multiple misfit functions are allowed, but only the weighted average will be optimized.  Multi-objective optimization is not supported at this time. 
 
@@ -38,6 +40,14 @@ To define an inactive parameter, we set:
 <img width="712" alt="Screenshot 2024-12-27 at 8 39 19 PM" src="https://github.com/user-attachments/assets/02f207f3-ba31-4041-ae64-009c887feac7" />
 </p>
 
+```yaml
+Parameters:
+    magma:
+      type: scalar
+      value: 1.0
+      usage: inactive
+```
+
 Changing this to an active parameter only requires modifying the `usage` flag to `active`.
 To define two stochastic parameters, one uniform and one Gaussian, we set:
 
@@ -45,11 +55,38 @@ To define two stochastic parameters, one uniform and one Gaussian, we set:
 <img width="713" alt="Screenshot 2024-12-27 at 8 40 59 PM" src="https://github.com/user-attachments/assets/b413bb88-7f7d-4e50-89e2-076ce2b0120e" />
 </p>
 
+```yaml
+Parameters:
+    a:
+      type: scalar
+      value: 1.0 # not actually used
+      usage: stochastic
+      distribution: uniform
+      min: 1.0
+      max: 2.0
+    b:
+      type: scalar
+      value: 0.0 # not actually used
+      usage: stochastic
+      distribution: Gaussian
+      mean: 0.0
+      variance: 1.0
+```
+
 To define a discretized parameter, we set:
 
 <p align="center">
 <img width="708" alt="Screenshot 2024-12-27 at 8 41 37 PM" src="https://github.com/user-attachments/assets/73c95d7a-eb70-44f3-b635-b30f9edfd7ee" />
 </p>
+
+```yaml
+Parameters:
+    magma:
+      type: HGRAD
+      order: 1
+      usage: discretized
+      initial value: 1.0
+```
 
 To make this parameter dynamic, we add `dynamic: true`.
 
@@ -77,6 +114,17 @@ An example of an integrated response objective is
 <img width="673" alt="Screenshot 2024-12-24 at 9 59 45 AM" src="https://github.com/user-attachments/assets/c956c637-aafd-474b-be84-0aea82a39b45" />
 </p>
 
+```yaml
+Postprocess: 
+    compute objective: true
+    compute sensitivities: true
+    Objective functions:
+      obj0:
+        type: integrated response
+        response: 'e'
+        target: 1.0
+        weight: 0.5
+```
 
 ## Integrated Control
 An integrated control attempts to force the state, or some function of the state, to match a given target function over all space and time.  This involves matching (or minimizing the misfit) significantly more data than the integrated response.
