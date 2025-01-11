@@ -10,16 +10,16 @@ link:./FAQs[FAQs]
 [%collapsible%open]
 ====
 {nbsp}{nbsp}{nbsp}link:./Physics-Modules[Physics Modules] +
-{nbsp}{nbsp}{nbsp}link:./Multiscale-and-Multiresolution-Methods[Multiscale and Multiresolution Methods] +
+{nbsp}{nbsp}{nbsp}link:./Multiscale-and-Multiresolution-Methods[Multiscale and Multiresolution] +
 {nbsp}{nbsp}{nbsp}link:./Numerical-Optimization[Numerical Optimization] +
 {nbsp}{nbsp}{nbsp}link:./Uncertainty-Quantification[Uncertainty Quantification] +
 {nbsp}{nbsp}{nbsp}link:./Data‐Consistent-Inversion[Data-Consistent Inversion] +
 {nbsp}{nbsp}{nbsp}link:./Incorporating-Data[Incorporating Data] +
-{nbsp}{nbsp}{nbsp}link:./In-situ-Data-Compression[In-situ Data Compression] +
+{nbsp}{nbsp}{nbsp}link:./In-situ-Data-Compression[In-Situ Data Compression] +
 {nbsp}{nbsp}{nbsp}link:./Postprocessing-Capabilities[Postprocessing Capabilities] +
 {nbsp}{nbsp}{nbsp}link:./Performance-Tuning[Performance Tuning] +
-{nbsp}{nbsp}{nbsp}link:./User‐Defined-Functions[User Defined Functions] +
-{nbsp}{nbsp}{nbsp}link:./Utilizing-Heterogeneous-Nodes[Utilizing Heterogeneous Nodes]
+{nbsp}{nbsp}{nbsp}link:./User‐Defined-Functions[User-Defined Functions] +
+{nbsp}{nbsp}{nbsp}link:./Utilizing-Heterogeneous-Nodes[Heterogeneous Computing Nodes]
 ====
 
 .*Examples*
