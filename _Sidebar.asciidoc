@@ -1,5 +1,4 @@
-[large]
-link:./Home[Home]
+== link:./Home[Home]
 {empty} +
 link:./Getting-Started[Getting Started]
 {empty} +
