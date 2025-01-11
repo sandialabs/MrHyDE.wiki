@@ -26,5 +26,5 @@ link:./FAQs[*FAQs*]
 .*Examples*
 [%collapsible%open]
 ====
-{nbsp}{nbsp}{nbsp}link:./Maxwell[Maxwell's Equations]
+{nbsp}{nbsp}{nbsp}link:./Maxwell[*Maxwell's Equations*]
 ====
