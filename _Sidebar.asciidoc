@@ -19,7 +19,7 @@ link:./FAQs[FAQs]
 {nbsp}{nbsp}{nbsp}link:./Postprocessing-Capabilities[Postprocessing Capabilities] +
 {nbsp}{nbsp}{nbsp}link:./Performance-Tuning[Performance Tuning] +
 {nbsp}{nbsp}{nbsp}link:./User‐Defined-Functions[User-Defined Functions] +
-{nbsp}{nbsp}{nbsp}link:./Utilizing-Heterogeneous-Nodes[Heterogeneous Computing Nodes]
+{nbsp}{nbsp}{nbsp}link:./Utilizing-Heterogeneous-Nodes[Heterogeneous Parallelism]
 ====
 
 .*Examples*
