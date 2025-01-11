@@ -4,14 +4,14 @@ link:./Getting-Started[*Getting Started*]
 {empty} +
 link:./Performance-Tuning[*Performance Tuning*]
 {empty} +
-link:./FAQs[FAQs]
+link:./FAQs[*FAQs*]
 
 {empty} +
 
 .*Features*
 [%collapsible%open]
 ====
-{nbsp}{nbsp}{nbsp}link:./Physics-Modules[Physics Modules] +
+{nbsp}{nbsp}{nbsp}link:./Physics-Modules[[large]Physics Modules] +
 {nbsp}{nbsp}{nbsp}link:./User‐Defined-Functions[User-Defined Functions] +
 {nbsp}{nbsp}{nbsp}link:./Postprocessing-Capabilities[Postprocessing Capabilities] +
 {nbsp}{nbsp}{nbsp}link:./Incorporating-Data[Incorporating Data] +
