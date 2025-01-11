@@ -1,3 +1,4 @@
+:autofit-option:
 link:./Home[Home]
 {empty} +
 link:./Getting-Started[Getting Started]
@@ -8,7 +9,7 @@ link:./FAQs[FAQs]
 
 {empty} +
 
-.=== Features
+.Features
 [%collapsible%open]
 ====
 {nbsp}{nbsp}{nbsp}link:./Physics-Modules[Physics Modules] +
