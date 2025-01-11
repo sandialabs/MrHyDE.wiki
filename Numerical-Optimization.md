@@ -85,7 +85,7 @@ In MrHyDE, we approximate this objective function by discretizing over time:
 
 $$ \overline{r}\approx \sum_{n=1}^{N_t} \int_{\Omega} r(u,z,x,t_{n+1}) \ dx $$
 
-where $N_t$ is the number of time steps, $\Delta t_n$ is the corresponding step size and $t_{n+1}$ is the right-end point of the subinterval.  The integral over space is approximated using the quadrature associated with the chosen discretization.  If the problem is steady-state, then MrHyDE will set $N_t=1$ and $\Delta t_n = 1.0$.
+where $`N_t`$ is the number of time steps, $\Delta t_n$ is the corresponding step size and $t_{n+1}$ is the right-end point of the subinterval.  The integral over space is approximated using the quadrature associated with the chosen discretization.  If the problem is steady-state, then MrHyDE will set $N_t=1$ and $\Delta t_n = 1.0$.
 
 An example of an integrated response objective is
 
