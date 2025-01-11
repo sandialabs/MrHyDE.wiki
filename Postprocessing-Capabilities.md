@@ -3,31 +3,39 @@ Extracting meaningful data from a simulation to provide insights to a user is cr
 # Visualization
 As previously mentioned, MrHyDE uses the Exodus data format for both mesh import and for data export. The Panzer STK interface is the primary mechanism for writing data to an Exodus file. By default, this output is stored in output.exo, but this file name can be changed by modifying the appropriate option in the “Postprocess” sublist in the input file:
 
-<p align="center">
-<img width="710" alt="Screenshot 2024-12-29 at 12 44 54 PM" src="https://github.com/user-attachments/assets/8ead410f-7e6c-404f-8a84-b4502570d96b" />
-</p>
+```yaml
+Postprocess:
+  write solution: true # default is false
+  output file: output # .exo gets added automatically
+```
 
 The exodus file can contain arbitrary data on the nodes of the mesh, which get linearly interpolated in the volume of the element, or at the cell-centers, which are represented as piecewise constants over the mesh. While nodal interpolations are well-suited for the solutions that use the lowest order HGRAD basis functions, they are less appropriate for most of the other discretizations. For now, MrHyDE only plots the cell average for the solutions that use HDIV, HCURL, HVOL and HFACE basis functions. Exodus and STK have recently added the ability to visualize both edge and face data, but this is not enabled in MrHyDE yet.
 If visualization is enabled, then several cell and nodal fields are added automatically, e.g., the state variables, the cell number, the processor number, etc. The one type of variable that is not automatically added is HFACE. These are more expensive to compute, so the user needs to explicitly request this feature using:
 
-<p align="center">
-<img width="706" alt="Screenshot 2024-12-29 at 12 44 45 PM" src="https://github.com/user-attachments/assets/d86312ad-edb8-4fb6-9fa6-c8c8c69f25a8" />
-</p>
+```yaml
+Postprocess:
+  write solution: true # default is false
+  write HFACE variables: true
+```
 
 While the data that can be visualized at the nodes is quite limited, there is virtually no limit on the data that can be visualized at the cell centers. This is because MrHyDE can evaluate arbitrary functions at the volumetric integration points, through the function manager, and taking the cell-average of these quantities is trivial. To visualize arbitrary functions, one simply needs to add these functions in the “Extra cell fields” sublist within the “Postprocess” sublist:
 
-<p align="center">
-<img width="711" alt="Screenshot 2024-12-29 at 12 44 34 PM" src="https://github.com/user-attachments/assets/de9b7c41-fad2-4063-a07f-b135645e0d49" />
-</p>
+```yaml
+Postprocess:
+  write solution: true # default is false
+  Extra cell fields:
+    ex: sin(pi*x)+2.0*grad(e)[x]
+```
 
 In principle, anything that is composed of leafs, or basic building blocks that the function manager is aware of, can be visualized at the cell centers.
 
 The default behavior is to output to the Exodus file after every time step. For some problems, this is too much data, so there is an option to only output every 𝑃 time steps:
 
-<p align="center">
-<img width="707" alt="Screenshot 2024-12-29 at 12 44 24 PM" src="https://github.com/user-attachments/assets/23281942-703d-4467-92fe-f7a65471c145" />
-</p>
-
+```yaml
+Postprocess:
+  write solution: true # default is false
+  write frequency: 10
+```
 where here we have set $P=10$.
 
 
@@ -35,35 +43,35 @@ where here we have set $P=10$.
 # Verification
 Solution verification is a critical component of V&V and MrHyDE provides the ability to perform solution verification using arbitrary analytical functions. Performing solution verification is enabled by setting:
 
-<p align="center">
-<img width="707" alt="Screenshot 2024-12-29 at 2 29 03 PM" src="https://github.com/user-attachments/assets/158e297c-528b-4b7e-82cc-1451172fa98e" />
-</p>
+```yaml
+Postprocess:
+  compute errors: true # default is false
+```
 
 However, this won’t actually compute anything since the user also needs to provide true solutions to compare against. MrHyDE automatically selects the solutions and norms based on the user-provided true solutions within the `Postprocess` sublist. 
 For vector variables, we use rectangular brackets to denote specific components. 
 For example, if B is a vector variable, one can compute the vector $L^2$ norm by defining true solutions for B[x], B[y], B[z]. Similarly, the error for the divergence of B or the curl of B can be enabled by defining true solutions for div(B), or any of curl(B)[x], curl(B)[y] or curl(B)[z]. For example, providing:
 
-<p align="center">
-<img width="715" alt="Screenshot 2024-12-29 at 2 29 14 PM" src="https://github.com/user-attachments/assets/c2836a0c-46a4-4f97-97c8-bb079440ec7a" />
-</p>
-
+```yaml
+Postprocess: 
+    compute errors: true
+    True solutions:
+      e: sin(2*pi*x)*sin(2*pi*y)
+      e face: sin(2*pi*x)*sin(2*pi*y)
+      'grad(e)[x]': 2*pi*cos(2*pi*x)*sin(2*pi*y)
+      'grad(e)[y]': 2*pi*sin(2*pi*x)*cos(2*pi*y)
+```
 will tell MrHyDE to compute the L2 norm of the error:
 
-<p align="center">
-<img width="546" alt="image" src="https://github.com/user-attachments/assets/6c20605f-e98f-4c76-bf73-8bcb4466bdec" />
-</p>
+$$ \lVert e-e_{\text{true}} \rVert_{L^2} = \left( \int_{\Omega} \left( e - \sin(2\pi x) \sin(2\pi y) \right)^2\ dx \right)^{1/2}$$
 
 the L2 norm of the error in the gradient:
 
-<p align="center">
-<img width="999" alt="image" src="https://github.com/user-attachments/assets/86e092e9-3886-4039-b685-da8865016fce" />
-</p>
+$$ \lVert \nabla e - \nabla e_{\text{true}} \rVert_{L^2} = \left( \int_{\Omega} \left( \frac{\partial e}{\partial x} - 2\pi \cos(2\pi x) \sin(2\pi y) \right)^2 +  \left( \frac{\partial e}{\partial y} - 2\pi \sin(2\pi x) \cos(2\pi y) \right)^2\ dx \right)^{1/2} $$
 
 and the L2-face norm of the error in the solution:
 
-<p align="center">
-<img width="748" alt="image" src="https://github.com/user-attachments/assets/b8f27fec-eeb0-43dc-9563-a0582fd20fc2" />
-</p>
+$$ \lVert e-e_{\text{true}} \rVert_{L^2(E_h)} = \left( \sum_{T\in T_h} \sum_{\gamma \in \partial T}\frac{1}{2|\gamma|}\int_{\gamma} \left( e - \sin(2\pi x) \sin(2\pi y) \right)^2\ dx \right)^{1/2} $$
 
 where $T_h$ is a mesh, $E_h$ is the skeleton of the mesh, and $|\gamma|$ is the measure of the face denoted by $\gamma$.  The factor of $1/2$ is to account for the fact that each face/edge on the interior of the mesh is counted twice.
 
@@ -79,9 +87,17 @@ This includes visualization and verification as described above, but one often w
 In MrHyDE, there are actually several ways to compute an integrated response.
 This simplest way is to reuse the optimization objective function and store the response function it utilizes.  This approach makes it easy to then perform optimization on the same quantities.  To enable this, one needs to define an objective function and ask it to save the response values:
 
-<p align="center">
-<img width="662" alt="Screenshot 2025-01-05 at 7 56 26 AM" src="https://github.com/user-attachments/assets/7aeb21dd-e05e-4fa8-9982-d4e3bde549f9" />
-</p>
+```yaml
+Postprocess:
+    compute objective: true
+    compute sensitivities: false
+    Objective functions:
+      obj0:
+        type: integrated response
+        response: 'e'
+        save response data: true
+        weight: 0.0625
+```
 
 Note that in this case, the objective 
 
@@ -94,6 +110,24 @@ There are three ways to generate the physical locations for sensors:
 
 Similar to integrated responses, the easiest way to generate sensor response data is to go through the optimization objective functions.  In this case we would define:
 
-<p align="center">
-<img width="672" alt="Screenshot 2024-12-29 at 4 10 07 PM" src="https://github.com/user-attachments/assets/9969ea9f-8c1b-4ac7-94d3-dd1655d8b0b4" />
-</p>
+```yaml
+Postprocess: 
+    response type: pointwise
+    verification: compute errors
+    write solution: false
+    compute objective: false
+    compute responses: true
+    Objective functions:
+      objgrad:
+        type: sensors
+        sensor points file: sensor_points.dat
+        save sensor data: true
+        response: '(grad(e)[x])^2 + (grad(e)[y])^2'
+        weight: 1.0
+      objval:
+        type: sensors
+        sensor points file: sensor_points.dat
+        save sensor data: true
+        response: 'e'
+        weight: 1.0
+```

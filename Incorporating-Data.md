@@ -9,9 +9,11 @@ Obviously if the data is simply a scalar, then one can simply define a scalar pa
 
 It is a bit more complicated to incorporate data from a spatially varying field.  MrHyDE assumes that this data is given at *seed* locations in physical space and the values for each element are computed using a nearest neighbor algorithm in `Compadre`.  The seeds are not assumed to be associated with the mesh and can be completely unstructured.  This information needs to be stored in two different files: one for the seeds (physical xyz-locations) and another for the seed data.  For example:
 
-<p align="center">
-<img width="665" alt="Screenshot 2025-01-05 at 4 28 06 PM" src="https://github.com/user-attachments/assets/7e239b80-5057-4c8f-92bc-5066c8821f60" />
-</p>
+```yaml
+Mesh: 
+    data file: mesh_data_rotations
+    data points file: mesh_data_pts
+```
 
 These files are actually `mesh_data_rotations.dat` and `mesh_data_pts.dat`.  MrHyDE automatically adds the `.dat` extension to the prefix given in the input file.  This data is then automatically available in the workset, so the physics module just needs to know what to do with it.  For example, the crystal elasticity capability will use these seeds and data to generate a microstructure:
 
