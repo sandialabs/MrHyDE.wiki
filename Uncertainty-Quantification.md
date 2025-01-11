@@ -2,19 +2,39 @@ One of the analysis modes in MrHyDE is `UQ`, but the embedded uncertainty quanti
 
 To create a UQ study using the default random number generator/seed, add the following `Analysis` block to the input file:
 
-<p align="center">
-<img width="663" alt="Screenshot 2024-12-31 at 8 49 46 PM" src="https://github.com/user-attachments/assets/77a0f57f-b244-4008-a7d7-f3ede96a47e9" />
-</p>
-
+```yaml
+Analysis: 
+    analysis type: UQ
+    UQ:
+      seed: 123 # also the default
+      samples: 10
+```
 Sometimes, a user will want to generate a set of samples offline and then use MrHyDE to generate the data for these sample.  This can be achieved by using the following setting:
 
-<p align="center">
-<img width="662" alt="Screenshot 2024-12-31 at 8 50 03 PM" src="https://github.com/user-attachments/assets/1653c7ef-688e-481a-9b81-2b137e5022eb" />
-</p>
+```yaml
+Analysis: 
+    analysis type: UQ
+    UQ:
+      use user defined: true
+      source: sample_points.dat
+```
 
 Performing a proper UQ study assumes that the user has defined a set of stochastic parameters than can be changed for each realization, e.g.:
 
-<p align="center">
-<img width="665" alt="Screenshot 2024-12-31 at 8 56 52 PM" src="https://github.com/user-attachments/assets/dcb93120-f9f5-46b7-9082-96de85c18de7" />
-</p>
-
+```yaml
+Parameters:
+    a:
+      type: scalar
+      value: 1.0 # not actually used
+      usage: stochastic
+      distribution: uniform
+      min: 1.0
+      max: 2.0
+    b:
+      type: scalar
+      value: 0.0 # not actually used
+      usage: stochastic
+      distribution: Gaussian
+      mean: 0.0
+      variance: 1.0
+```
