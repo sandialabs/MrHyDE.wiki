@@ -1,17 +1,16 @@
-link:./Home[Home]
+link:./Home[*Home*]
 {empty} +
-link:./Getting-Started[Getting Started]
+link:./Getting-Started[*Getting Started*]
 {empty} +
-link:./Performance-Tuning[Performance Tuning]
+link:./Performance-Tuning[*Performance Tuning*]
 {empty} +
 link:./FAQs[FAQs]
 
 {empty} +
 
-.Features
+.*Features*
 [%collapsible%open]
 ====
-[%autofit]
 {nbsp}{nbsp}{nbsp}link:./Physics-Modules[Physics Modules] +
 {nbsp}{nbsp}{nbsp}link:./User‐Defined-Functions[User-Defined Functions] +
 {nbsp}{nbsp}{nbsp}link:./Postprocessing-Capabilities[Postprocessing Capabilities] +
