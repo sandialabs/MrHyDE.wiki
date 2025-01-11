@@ -19,23 +19,34 @@ Note that in the above procedure, all of the density approximations take place i
 
 To perform DCI within MrHyDE, the following settings should be specified in the input file:
 
-<p align="center"> 
-<img width="665" alt="Screenshot 2025-01-05 at 8 05 23 AM" src="https://github.com/user-attachments/assets/c3b35df4-3ff1-4def-8a68-84bcbd9c1e7b" />
-</p>
+```yaml
+Analysis: 
+    analysis type: DCI
+    UQ:
+      seed: 123 
+      samples: 100
+    DCI:
+      observed type: Gaussian
+      observed mean: 0.0
+      observed variance: 0.0001
+```
 
 This particular yaml block comes from the regression test in `MrHyDE/regression/DCI/Gaussian-Observed`.  We see that the requested analysis mode is `DCI`, but we also need to provide a `UQ` settings sub-block.  The forward UQ problem is defined by this block and the initial distribution given to the stochastic parameters (not shown here).  Then, DCI is performed as a postprocessing step given an observed (or target) distribution on the QoI.  Here, we use a Gaussian distribution with a particular mean and variance.  A uniform distribution can also be used:
 
-<p align="center"> 
-<img width="660" alt="Screenshot 2025-01-05 at 8 08 53 AM" src="https://github.com/user-attachments/assets/d7c61860-230d-4748-bc12-2454618bba8d" />
-</p>
-
+```yaml
+Analysis: 
+    analysis type: DCI
+    UQ:
+      seed: 123 
+      samples: 100
+    DCI:
+      observed type: uniform
+      observed min: -0.02
+      observed max: 0.02
+```
 See `MrHyDE/regression/DCI/Uniform-Observed` for more details.
 
 Both the Gaussian and uniform observed distributions are currently limited to 1-dimensional QoI, though this would be easy to generalize.  A third option for defining the observed distribution is through data:
-
-<p align="center"> 
-<img width="667" alt="Screenshot 2025-01-05 at 8 10 30 AM" src="https://github.com/user-attachments/assets/b6a2e79c-0bdf-4a1c-ad36-7eb8f14005f6" />
-</p>
 
 ```yaml
 Analysis: 
