@@ -133,7 +133,7 @@ Postprocess:
 A discrete control is similar to an integrated control in the sense that it seeks parameter values that cause the state to match a given target over all space/time.
 A key difference is in the data that is being matched.  The objective function for the discrete control is given by:
 
-$$ f_i(u,z) = \int_{[t_0,t_f]} ||\mathbf{U}_h(t) - \mathbf{T}_h(t) ||_2^2 \ dt, $$
+$$ f_i(u,z) = \int_{[t_0,t_f]} \lVert \mathbf{U}_h(t) - \mathbf{T}_h(t) \rVert_2^2 \ dt, $$
 
 where $\mathbf{U}$ is the Tpetra vector of degrees of freedom for the state, $\mathbf{T}$ is the Tpetra vector of degrees of freedom associated with the target solution, and $\| \cdot \|_2$ is the discrete ${\cal l}_2$ norm.
 The discretization in time is the same as the integrated control and integrated response.
