@@ -13,10 +13,6 @@ integrators. This is work in progress.
 
 MrHyDE support several different types of objective functions for optimization and inversion. The general form of the objective function is given by:
 
-<p align="center">
-<img width="459" alt="image" src="https://github.com/user-attachments/assets/bc9fe7ca-51a1-4cac-b86e-dc02eac5f498" />
-</p>
-
 $$ F(u,z) = \sum_{i=1}^{N_{\text{obj}}} \left(\omega_i f_i(u,z) + \sum_{j=1}^{N_{i,r}} \eta_{i,j} R_{i,j}(z) \right), $$
 
 where $u$ denotes the state variable, $z$ denotes the parameters or controls, $f_i(u,z)$ is a misfit function, $w_i$ is the weight on this misfit function, $R_{i,r}(z)$ is a regularization term, and $\eta_{i,r}$ is the weight on this regularization term. 
@@ -36,10 +32,6 @@ The user can define any of these parameters from within the Parameters sublist i
 
 To define an inactive parameter, we set:
 
-<p align="center">
-<img width="712" alt="Screenshot 2024-12-27 at 8 39 19 PM" src="https://github.com/user-attachments/assets/02f207f3-ba31-4041-ae64-009c887feac7" />
-</p>
-
 ```yaml
 Parameters:
     magma:
@@ -50,10 +42,6 @@ Parameters:
 
 Changing this to an active parameter only requires modifying the `usage` flag to `active`.
 To define two stochastic parameters, one uniform and one Gaussian, we set:
-
-<p align="center">
-<img width="713" alt="Screenshot 2024-12-27 at 8 40 59 PM" src="https://github.com/user-attachments/assets/b413bb88-7f7d-4e50-89e2-076ce2b0120e" />
-</p>
 
 ```yaml
 Parameters:
@@ -75,10 +63,6 @@ Parameters:
 
 To define a discretized parameter, we set:
 
-<p align="center">
-<img width="708" alt="Screenshot 2024-12-27 at 8 41 37 PM" src="https://github.com/user-attachments/assets/73c95d7a-eb70-44f3-b635-b30f9edfd7ee" />
-</p>
-
 ```yaml
 Parameters:
     magma:
@@ -90,29 +74,20 @@ Parameters:
 
 To make this parameter dynamic, we add `dynamic: true`.
 
-
 # Examples of Objective Functions
 ## Integrated Response
 An integrated response is meant for cases where the simulation produces a scalar QoI (as an integrated quantity) and the user wants to find the model input parameters that force the QoI to match a given target value.  The misfit for an integrated response takes the following form:
 
-<p align="center">
-<img width="544" alt="image" src="https://github.com/user-attachments/assets/7cb2f602-41dc-4ccb-b2e1-27b4157c4d8d" />
-</p>
+$$ f_i(u,z) = \left( \overline{r}-\overline{q}\right)^2, \quad \overline{r} = \int_{[t_o,t_f]} \int_{\Omega} r(u,z,x,t) \ dx \ dt $$
 
 where $r(u,z,x)$ is the user-defined response function, $\overline{q}$ is the user-defined target value. 
 In MrHyDE, we approximate this objective function by discretizing over time:
 
-<p align="center">
-<img width="342" alt="image" src="https://github.com/user-attachments/assets/e580ef8d-961b-4e60-b6ac-2e034304b2dc" />
-</p>
+$$ \overline{r}\approx \sum_{n=1}^{N_t} \int_{\Omega} r(u,z,x,t_{n+1}) \ dx $$
 
 where $N_t$ is the number of time steps, $\Delta t_n$ is the corresponding step size and $t_{n+1}$ is the right-end point of the subinterval.  The integral over space is approximated using the quadrature associated with the chosen discretization.  If the problem is steady-state, then MrHyDE will set $N_t=1$ and $\Delta t_n = 1.0$.
 
 An example of an integrated response objective is
-
-<p align="center">
-<img width="673" alt="Screenshot 2024-12-24 at 9 59 45 AM" src="https://github.com/user-attachments/assets/c956c637-aafd-474b-be84-0aea82a39b45" />
-</p>
 
 ```yaml
 Postprocess: 
@@ -130,15 +105,11 @@ Postprocess:
 An integrated control attempts to force the state, or some function of the state, to match a given target function over all space and time.  This involves matching (or minimizing the misfit) significantly more data than the integrated response.
 The misfit function for an integrated control is given by:
 
-<p align="center">
-<img width="381" alt="image" src="https://github.com/user-attachments/assets/d8163104-df08-4f5f-af49-85474c486c3f" />
-</p>
+$$ f_i(u,z) = \int_{[t_o,t_f]} \int_{\Omega} g(u,z,x,t) \ dx \ dt, $$
 
 where $g(u,z,x,t)$ is the user-defined function.  The most common use case will define this function as
 
-<p align="center">
-<img width="373" alt="image" src="https://github.com/user-attachments/assets/c76af5ba-2994-4cc3-907e-4a9414ed5f22" />
-</p>
+$$ g(u,z,x,t) = \left( r(u,z,x,t) - q(x,t)\right)^2,$$
 
 where $r(u,z,x,t)$ is a user-defined response function and $q(x,t)$ is a user-defined target function.
 It is not required for the function to have this form.
@@ -146,10 +117,6 @@ The integrals for the integrated control are approximated in the same way as the
 However, these two objective functions are quite different.  An integrated response is modifying the parameters to match a scalar quantity of interest, while the integrated control is typically trying to force the response function to match the target function over all space and time.  
 
 An example input file snippet is given below:
-
-<p align="center">
-<img width="671" alt="Screenshot 2024-12-24 at 10 01 30 AM" src="https://github.com/user-attachments/assets/e53998e6-416b-4e29-8911-1151b2195fc7" />
-</p>
 
 ```yaml
 Postprocess: 
@@ -166,19 +133,13 @@ Postprocess:
 A discrete control is similar to an integrated control in the sense that it seeks parameter values that cause the state to match a given target over all space/time.
 A key difference is in the data that is being matched.  The objective function for the discrete control is given by:
 
-<p align="center">
-<img width="387" alt="image" src="https://github.com/user-attachments/assets/4e777350-2567-4c29-af64-2363c421d1c3" />
-</p>
+$$ f_i(u,z) = \int_{[t_0,t_f]} ||\mathbf{U}_h(t) - \mathbf{T}_h(t) ||_2^2 \ dt, $$
 
 where $\mathbf{U}$ is the Tpetra vector of degrees of freedom for the state, $\mathbf{T}$ is the Tpetra vector of degrees of freedom associated with the target solution, and $\| \cdot \|_2$ is the discrete ${\cal l}_2$ norm.
 The discretization in time is the same as the integrated control and integrated response.
 This particular objective function is typically used for demonstration purposes since one requires the Tpetra vector associated with the target.  This is usually obtained by first solving a forward problem using a data-generating set of parameters, and then trying to recover or approximate these parameters.  
 
 An example input file snippet is given below:
-
-<p align="center">
-<img width="677" alt="Screenshot 2024-12-24 at 10 01 44 AM" src="https://github.com/user-attachments/assets/08941be1-dbc3-411e-9a7a-50b0f0f33076" />
-</p>
 
 ```yaml
 Postprocess: 
@@ -193,16 +154,10 @@ Postprocess:
 ## Sensors
 Sensors are a bit different from the previously described objective functions.  These are pointwise (in space and time) measurements of functions of the state (and other variables).  Settings this up requires defining both the sensor locations and the data that needs to be matched.  One should be careful to only measure quantities that are well-behaved in a pointwise sense, but MrHyDE will allow almost any function to be evaluated pointwise.  This capability is the main motivation for the `point` forest in the function manager and some functionality in the workset.  In some ways, sensors are treated as another quadrature rule, but the sensors are rarely distributed evenly amongst the elements - some have several sensors and some have none.  The objective function for sensors is given by:
 
-<p align="center">
-<img width="442" alt="image" src="https://github.com/user-attachments/assets/1ee848c0-7de2-44bf-829d-8050f13af0d8" />
-</p>
+$$ f_i(u,z) = \sum_{i=1}^{M_t} \sum_{j=1}^{N_{sens}} \left( r_{i,j} - q_{i,j} \right)^2, \quad r_{i,j} = r(u,z,x_j,t_i), $$
 
 where $q_{i,j}$ is the measured quantity at sensor $j$ at time $t_i$.
 It is currently assumed that all sensors collect data at each measurement time, $t_i$.  MrHyDE does not adjust the time steps so that they align with the measurement times - this is up to the user.  The response function can be an arbitrary function of the state, parameters, etc.  An example input file is given below:
-
-<p align="center">
-<img width="672" alt="Screenshot 2024-12-24 at 10 01 54 AM" src="https://github.com/user-attachments/assets/5fe12d7d-8461-4078-a724-ab3ce9233738" />
-</p>
 
 ```yaml
 Postprocess: 
@@ -224,10 +179,6 @@ We see that it is necessary to provide separate files for the sensor locations (
 The regularization functions can be any function of the parameter, but should not depend on the state. 
 $L^2$, $H^1$, and total variation regularization can be implemented in this way from the input file. 
 Note that the regularization functions are tied to an objective function and an objective function can be associated with multiple regularization functions. For example, the following code adds two regularization terms: one a volumetric $L^2$ term and one a boundary $H^1$ (gradient) term.
-
-<p align="center">
-<img width="718" alt="Screenshot 2024-12-24 at 10 02 06 AM" src="https://github.com/user-attachments/assets/68cd9484-66a0-4ef8-aea9-242b2e53ab41" />
-</p>
 
 ```yaml
 Postprocess: 
