@@ -151,6 +151,17 @@ An example input file snippet is given below:
 <img width="671" alt="Screenshot 2024-12-24 at 10 01 30 AM" src="https://github.com/user-attachments/assets/e53998e6-416b-4e29-8911-1151b2195fc7" />
 </p>
 
+```yaml
+Postprocess: 
+    compute objective: true
+    compute sensitivities: false
+    Objective functions:
+      obj0:
+        type: integrated control
+        function: '1.0*(e-targ)^2'
+        weight: 0.0625
+```
+
 ## Discrete Control
 A discrete control is similar to an integrated control in the sense that it seeks parameter values that cause the state to match a given target over all space/time.
 A key difference is in the data that is being matched.  The objective function for the discrete control is given by:
@@ -169,6 +180,16 @@ An example input file snippet is given below:
 <img width="677" alt="Screenshot 2024-12-24 at 10 01 44 AM" src="https://github.com/user-attachments/assets/08941be1-dbc3-411e-9a7a-50b0f0f33076" />
 </p>
 
+```yaml
+Postprocess: 
+    compute objective: true
+    compute sensitivities: true
+    Objective functions:
+      obj1:
+        type: discrete control
+        weight: 0.5
+```
+
 ## Sensors
 Sensors are a bit different from the previously described objective functions.  These are pointwise (in space and time) measurements of functions of the state (and other variables).  Settings this up requires defining both the sensor locations and the data that needs to be matched.  One should be careful to only measure quantities that are well-behaved in a pointwise sense, but MrHyDE will allow almost any function to be evaluated pointwise.  This capability is the main motivation for the `point` forest in the function manager and some functionality in the workset.  In some ways, sensors are treated as another quadrature rule, but the sensors are rarely distributed evenly amongst the elements - some have several sensors and some have none.  The objective function for sensors is given by:
 
@@ -183,6 +204,19 @@ It is currently assumed that all sensors collect data at each measurement time, 
 <img width="672" alt="Screenshot 2024-12-24 at 10 01 54 AM" src="https://github.com/user-attachments/assets/5fe12d7d-8461-4078-a724-ab3ce9233738" />
 </p>
 
+```yaml
+Postprocess: 
+    compute objective: true
+    Objective functions:
+      obj0:
+        type: sensors
+        sensor points file: sensor_points.dat
+        sensor data file: sensor_data.dat
+        save sensor data: false
+        response: 'e'
+        weight: 1.0
+```
+
 We see that it is necessary to provide separate files for the sensor locations (physical locations in space) and the data.  In the data file, the first row is the measurement times, and subsequent rows give data at these times.  Regarding the sensor locations, it is best to avoid placing sensors on element boundaries or at the nodes of the mesh.  Many quantities are continuous across elements, but some are not, so there can be variance in the objective function depending on which element is identified as the owner of a sensor.
 
 # Examples of Regularization Functions
@@ -194,3 +228,27 @@ Note that the regularization functions are tied to an objective function and an 
 <p align="center">
 <img width="718" alt="Screenshot 2024-12-24 at 10 02 06 AM" src="https://github.com/user-attachments/assets/68cd9484-66a0-4ef8-aea9-242b2e53ab41" />
 </p>
+
+```yaml
+Postprocess: 
+    compute objective: true
+    Objective functions:
+      obj_dx:
+        type: sensors
+        sensor points file: sensor_points.dat
+        sensor data file: sensor_dx_data.dat
+        response: 'dx'
+        weight: 0.5
+        Regularization functions:
+          reg0:
+            type: integrated
+            location: volume
+            function: mufield^2
+            weight: 1.0e-5
+          breg0:
+            type: integrated
+            location: boundary
+            boundary name: top
+            function: '1.0*(grad(disc_trac)[x])^2'
+            weight: 0.5e-5
+```
