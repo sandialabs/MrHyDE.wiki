@@ -9,6 +9,7 @@ link:./FAQs[FAQs]
 .*Features*
 [%collapsible%open]
 ====
+[large]
 {nbsp}{nbsp}{nbsp}link:./Physics-Modules[Physics Modules] +
 {nbsp}{nbsp}{nbsp}link:./Multiscale-and-Multiresolution-Methods[Multiscale and Multiresolution Methods] +
 {nbsp}{nbsp}{nbsp}link:./Numerical-Optimization[Numerical Optimization] +
