@@ -5,7 +5,7 @@
 
 {empty} +
 
-.*Features*
+.===Features
 [%collapsible%open]
 ====
 {nbsp}{nbsp}{nbsp}link:./Physics-Modules[Physics Modules] +
