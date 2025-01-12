@@ -1,5 +1,3 @@
-<font size="4">This is a larger font size</font>
-
 link:./Home[*Home*]
 {empty} +
 link:./Getting-Started[*Getting Started*]
