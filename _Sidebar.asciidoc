@@ -27,5 +27,9 @@ link:./FAQs[*FAQs*]
 [%collapsible%open]
 ====
 {nbsp}{nbsp}{nbsp}link:./Maxwell[*Maxwell's Equations*] +
-{nbsp}{nbsp}{nbsp}link:./Shallow-Water-Equations[*Shallow Water Equations*]
+{nbsp}{nbsp}{nbsp}link:./Shallow-Water-Equations[*Shallow Water Equations*] +
+{nbsp}{nbsp}{nbsp}link:./Porous Media[*Porous Media*] +
+{nbsp}{nbsp}{nbsp}link:./Heat-Equation[*Heat Equation*] +
+{nbsp}{nbsp}{nbsp}link:./Convection-Diffusion-Reaction[*Convection-Diffusion-Reaction*] +
+{nbsp}{nbsp}{nbsp}link:./ODE[*Ordinary Differential Equation*] +
 ====
