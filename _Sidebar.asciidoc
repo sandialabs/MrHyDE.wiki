@@ -34,8 +34,8 @@ link:./FAQs[*FAQs*]
 {nbsp}{nbsp}{nbsp}link:./ODE[*Ordinary Differential Equation*] +
 {nbsp}{nbsp}{nbsp}link:./Stokes[*Stokes*] +
 {nbsp}{nbsp}{nbsp}link:./Navier-Stokes[*Navier Stokes*] +
-{nbsp}{nbsp}{nbsp}link:./Burgers[*Burgers Equation*]
-{nbsp}{nbsp}{nbsp}link:./Linear-Elasticity[*Linear Elasticity*]
-{nbsp}{nbsp}{nbsp}link:./Crystal-Elasticity[*Crystal Elasticity*]
+{nbsp}{nbsp}{nbsp}link:./Burgers[*Burgers Equation*] +
+{nbsp}{nbsp}{nbsp}link:./Linear-Elasticity[*Linear Elasticity*] +
+{nbsp}{nbsp}{nbsp}link:./Crystal-Elasticity[*Crystal Elasticity*] +
 {nbsp}{nbsp}{nbsp}link:./Phasefield[*Phasefield*]
 ====
