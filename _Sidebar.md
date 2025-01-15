@@ -1,11 +1,13 @@
-<h2>Home</h2>
-<h2>Home</h2>
+<table cellspacing="0" cellpadding="0">
+  <tr>
+    <td class="first">first row</td>
+  </tr>
+  <tr>
+    <td class="second">second row</td>
+  </tr>
+</table>
 
-<details>
-  <summary><h2>See More</h2></summary>
-  <h3>Text</h3>
-  <h3>Text</h3>
-</details>
+----------
 
-<h3>Home</h3>
-<h3>Home</h3>
+.first {border-bottom:1px solid #EEE;}
+.second {border-top:1px solid #CCC;}
