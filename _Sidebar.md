@@ -3,7 +3,8 @@
 
 <details>
   <summary><h2>See More</h2></summary>
-  This text will be hidden if your browser supports it.
+  <h3>Text</h3>
+  <h3>Text</h3>
 </details>
 
 <h3>Home</h3>
