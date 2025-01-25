@@ -37,5 +37,7 @@ link:./FAQs[*FAQs*]
 {nbsp}{nbsp}{nbsp}link:./Burgers[*Burgers Equation*] +
 {nbsp}{nbsp}{nbsp}link:./Linear-Elasticity[*Linear Elasticity*] +
 {nbsp}{nbsp}{nbsp}link:./Crystal-Elasticity[*Crystal Elasticity*] +
-{nbsp}{nbsp}{nbsp}link:./Phasefield[*Phasefield*]
+{nbsp}{nbsp}{nbsp}link:./Phasefield[*Phasefield*] +
+{nbsp}{nbsp}{nbsp}link:./Multiphysics[*Multiphysics*] +
+{nbsp}{nbsp}{nbsp}link:./MultiscaleHDG[*Multiscale Hybridized DG*]
 ====
