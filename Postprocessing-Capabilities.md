@@ -29,14 +29,17 @@ Postprocess:
 
 In principle, anything that is composed of leafs, or basic building blocks that the function manager is aware of, can be visualized at the cell centers.
 
-The default behavior is to output to the Exodus file after every time step. For some problems, this is too much data, so there is an option to only output every 𝑃 time steps:
+
+# Output Frequency
+The default behavior is to output to the Exodus file or compute errors/objectives after every time step. For some problems, this is too much data, so there is an option to only output every 𝑃 time steps:
 
 ```yaml
 Postprocess:
   write solution: true # default is false
   Exodus write frequency: 10
+  write frequency: 5
 ```
-where here we have set $P=10$.
+where here we have requested to write to Exodus output every 10 time steps, and perform all other postprocessing every 5 time steps.  Note that the latter includes computing contributions to the objective function.  MrHyDE will automatically adjust the adjoint solver appropriately.  
 
 
 
