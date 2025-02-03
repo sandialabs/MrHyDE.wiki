@@ -34,7 +34,7 @@ The default behavior is to output to the Exodus file after every time step. For 
 ```yaml
 Postprocess:
   write solution: true # default is false
-  write frequency: 10
+  Exodus write frequency: 10
 ```
 where here we have set $P=10$.
 
