@@ -46,4 +46,4 @@ Increase this number as high as you need.  Then, recompile MrHyDE.
 23. I enabled the in situ data compression and now the simulation is taking a long time to initialize.  Did I do something wrong?
 > Possibly.  The compression creates a dictionary/library of known transformations and checks each element in the mesh against the existing entries.  This has a complexity of $O(N*M)$ where $N$ is the number of elements in the mesh (on a given processor) and $M$ is the number of entries in the dictionary.  If the information is not compressible, i.e., if each element is unique, then this is an $O(N^2)$ calculation.
 24. Can I perform optimization with any time integration method?
-> Not yet.  At the moment, we are limited to single stage, single step methods, e.g., 'FWE', 'BWE', and 'DIRK-1,2'.  Multi-stage, multi-step, and operator splitting methods (implemented by using multiple physics sets) are still in development.
+> Not yet.  At the moment, we are limited to single stage, single step methods, e.g., `FWE`, `BWE`, and `DIRK-1,2`.  Multi-stage, multi-step, and operator splitting methods (implemented by using multiple physics sets) are still in development.
